@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 12 Chemistry Mock Test | MG Sheikh</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #EF233C; /* Matches your portfolio accent */
+            --dark: #2B2D42;
+            --light: #F8F9FA;
+            --gray: #8D99AE;
+            --success: #2ec4b6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        
+        /* Header & Timer */
+        header {
+            background: var(--dark);
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .brand h2 { font-size: 1.3rem; color: #fff; }
+        .brand span { color: var(--primary); }
+        .timer-box {
+            background: var(--primary);
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Container */
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        
+        /* Start Screen */
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .instructions ul { margin: 15px 0 25px 20px; color: #555; }
+        .instructions li { margin-bottom: 8px; }
+        
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #d90429; }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--dark);
+            color: var(--dark);
+            margin-right: 10px;
+        }
+        .btn-outline:hover { background: var(--dark); color: #fff; }
+
+        /* Quiz Area */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .badge-pyq { background: #e0fbfc; color: #006d77; }
+        .badge-hard { background: #ffe5ec; color: #c9184a; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .question-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; }
+        
+        .options-list { list-style: none; }
+        .option-item {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .option-item:hover { border-color: var(--gray); background: #f8f9fa; }
+        .option-item.selected { border-color: var(--primary); background: #fff0f3; font-weight: 600; }
+        
+        .nav-controls { display: flex; justify-content: space-between; margin-top: 25px; flex-wrap: wrap; gap: 10px; }
+        
+        /* Question Palette */
+        .palette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .palette-btn {
+            width: 35px; height: 35px;
+            border: 1px solid #ccc;
+            background: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .palette-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+        .palette-btn.active { border: 2px solid var(--dark); transform: scale(1.1); }
+
+        /* Result Screen */
+        .score-banner { text-align: center; padding: 20px; background: var(--dark); color: #fff; border-radius: 8px; margin-bottom: 20px; }
+        .score-banner h1 { font-size: 2.5rem; color: var(--success); }
+        .review-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .correct-ans { color: #2a9d8f; font-weight: 600; }
+        .wrong-ans { color: #e63946; font-weight: 600; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <h2>MG <span>Sheikh</span> | Class 12 Chemistry</h2>
+    </div>
+    <div class="timer-box" id="timerDisplay">02:00:00</div>
+</header>
+
+<div class="container">
+    <!-- 1. START SCREEN -->
+    <div id="startScreen" class="card instructions">
+        <h2>CBSE Class 12 Chemistry Board Mock Test</h2>
+        <p style="color: var(--gray); margin-top: 5px;">Syllabus: Solutions, Electrochemistry, d & f Block Elements, Coordination Compounds, Biomolecules</p>
+        <ul>
+            <li><strong>Exam Window:</strong> 10:00 AM – 12:00 PM (Duration: 120 Minutes)</li>
+            <li><strong>Total Questions:</strong> <span id="totalQCount">0</span> Questions (1 Mark each, No Negative Marking)</li>
+            <li><strong>Pattern:</strong> 80% CBSE Board Previous Year Questions (PYQs) & 20% Advanced/HOTS Questions</li>
+            <li><strong>Auto-Submit:</strong> The test will automatically submit once the 2-hour timer hits 00:00:00.</li>
+        </ul>
+        <div style="margin-bottom: 20px;">
+            <label for="studentName" style="font-weight: 600; display: block; margin-bottom: 5px;">Enter Student Name:</label>
+            <input type="text" id="studentName" placeholder="e.g., Rahul Kumar" style="padding: 10px; width: 100%; max-width: 300px; border: 1px solid #ccc; border-radius: 5px;">
+        </div>
+        <button class="btn" onclick="startQuiz()">Start Mock Test</button>
+    </div>
+
+    <!-- 2. QUIZ SCREEN -->
+    <div id="quizScreen" class="hidden">
+        <div class="card">
+            <div class="question-header">
+                <span id="questionNumber" style="font-weight: 700; color: var(--primary);">Question 1 of 100</span>
+                <span id="questionTag" class="badge badge-pyq">CBSE PYQ • Solutions</span>
+            </div>
+            <div class="question-text" id="questionText">Loading question...</div>
+            <ul class="options-list" id="optionsList"></ul>
+
+            <div class="nav-controls">
+                <div>
+                    <button class="btn btn-outline" onclick="prevQuestion()">Previous</button>
+                    <button class="btn" onclick="nextQuestion()">Save & Next</button>
+                </div>
+                <button class="btn" style="background: #2B2D42;" onclick="confirmSubmit()">Submit Test</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h4>Question Palette (Click to jump)</h4>
+            <div class="palette" id="questionPalette"></div>
+        </div>
+    </div>
+
+    <!-- 3. RESULT SCREEN -->
+    <div id="resultScreen" class="card hidden">
+        <div class="score-banner">
+            <p id="resStudentName">Student Performance Report</p>
+            <h1 id="scoreText">0 / 100</h1>
+            <p id="timeTakenText">Time Taken: --</p>
+        </div>
+        <h3>Detailed Answer Key & Review</h3>
+        <div id="reviewContainer"></div>
+        <button class="btn" style="margin-top: 20px;" onclick="location.reload()">Retake Test</button>
+    </div>
+</div>
+
+<script>
+    // =========================================================================
+    // QUESTION BANK: Add more questions in this exact format up to 100 questions
+    // =========================================================================
+    const quizData = [
+        // --- CHAPTER 1: SOLUTIONS (Sample PYQs + Hard) ---
+        {
+            chapter: "Solutions",
+            type: "PYQ",
+            question: "Which of the following aqueous solutions should have the highest boiling point? (CBSE PYQ)",
+            options: ["1.0 M NaOH", "1.0 M Na2SO4", "1.0 M NH4NO3", "1.0 M KNO3"],
+            answer: 1 // Index of correct option (0=A, 1=B, 2=C, 3=D)
+        },
+        {
+            chapter: "Solutions",
+            type: "PYQ",
+            question: "Value of Henry's constant KH: (CBSE PYQ)",
+            options: [
+                "Increases with decrease in temperature",
+                "Decreases with increase in temperature",
+                "Increases with increase in temperature",
+                "Remains constant"
+            ],
+            answer: 2
+        },
+        {
+            chapter: "Solutions",
+            type: "HARD",
+            question: "At 300 K, 36 g of glucose present in a litre of its solution has an osmotic pressure of 4.98 bar. If the osmotic pressure of the solution is 1.52 bar at the same temperature, what would be its concentration?",
+            options: ["0.061 M", "0.122 M", "0.030 M", "0.244 M"],
+            answer: 0
+        },
+
+        // --- CHAPTER 2: ELECTROCHEMISTRY (Sample PYQs + Hard) ---
+        {
+            chapter: "Electrochemistry",
+            type: "PYQ",
+            question: "How much charge is required for the reduction of 1 mol of MnO4- to Mn2+? (CBSE PYQ)",
+            options: ["1 F", "3 F", "5 F", "6 F"],
+            answer: 2
+        },
+        {
+            chapter: "Electrochemistry",
+            type: "PYQ",
+            question: "While charging the lead storage battery: (CBSE PYQ)",
+            options: [
+                "PbSO4 on anode is reduced to Pb",
+Use code with caution.
+"PbSO4 on cathode is reduced to Pb",
+"PbSO4 on cathode is oxidised to Pb",
+"PbSO4 on anode is oxidised to PbO2"
+],
+answer: 0
+},
+{
+chapter: "Electrochemistry",
+type: "HARD",
+question: "The molar conductivity of a 1.5 M solution of an electrolyte is found to be 138.9 S cm² mol⁻¹. Calculate the conductivity of this solution.",
+options: ["0.208 S cm⁻¹", "0.092 S cm⁻¹", "1.389 S cm⁻¹", "0.416 S cm⁻¹"],
+answer: 0
+},
+// --- CHAPTER 3: d AND f BLOCK ELEMENTS (Sample PYQs + Hard) ---
+{
+chapter: "d & f Block",
+type: "PYQ",
+question: "Which of the following ions will exhibit colour in aqueous solutions? (Atomic no: Sc=21, Ti=22, V=23, Cu=29) (CBSE PYQ)",
+options: ["Sc3+", "Ti4+", "V3+", "Cu+"],
+answer: 2
+},
+{
+chapter: "d & f Block",
+type: "PYQ",
+question: "The magnetic moment of a divalent ion in aqueous solution of atomic number 25 is: (CBSE PYQ)",
+options: ["5.92 BM", "4.90 BM", "3.87 BM", "2.84 BM"],
+answer: 0
+},
+{
+chapter: "d & f Block",
+type: "HARD",
+question: "In alkaline medium, KMnO4 oxidises iodide (I-) to:",
+options: ["I2", "IO3-", "IO-", "IO4-"],
+answer: 1
+},
+// --- CHAPTER 4: COORDINATION COMPOUNDS (Sample PYQs + Hard) ---
+{
+chapter: "Coordination Compounds",
+type: "PYQ",
+question: "The coordination number of Co in [Co(en)3]3+ is: (CBSE PYQ)",
+options: ["3", "4", "6", "5"],
+answer: 2
+},
+{
+chapter: "Coordination Compounds",
+type: "PYQ",
+question: "Which of the following complexes is homoleptic? (CBSE PYQ)",
+options: [
+"[Co(NH3)4Cl2]+",
+"[Ni(CN)4]2-",
+"[Co(NH3)5Cl]2+",
+"[Pt(NH3)2Cl2]"
+],
+answer: 1
+},
+{
+chapter: "Coordination Compounds",
+type: "HARD",
+question: "Which of the following complexes exhibits geometrical isomerism?",
+options: ["[Pt(NH3)3Cl]+", "[Co(NH3)6]3+", "[Co(NH3)4Cl2]+", "[Ni(CO)4]"],
+answer: 2
+},
+// --- CHAPTER 5: BIOMOLECULES (Sample PYQs + Hard) ---
+{
+chapter: "Biomolecules",
+type: "PYQ",
+question: "Which of the following bases is NOT present in DNA? (CBSE PYQ)",
+options: ["Adenine", "Thymine", "Cytosine", "Uracil"],
+answer: 3
+},
+{
+chapter: "Biomolecules",
+type: "PYQ",
+question: "Deficiency of Vitamin B12 causes: (CBSE PYQ)",
+options: ["Scurvy", "Pernicious anaemia", "Rickets", "Beriberi"],
+answer: 1
+},
+{
+chapter: "Biomolecules",
+type: "HARD",
+question: "Glucose on reaction with Br2 water gives:",
+options: ["Saccharic acid", "Gluconic acid", "n-Hexane", "Glucaric acid"],
+answer: 1
+}
+];
+// =========================================================================
+// QUIZ LOGIC & TIMER
+// =========================================================================
+let currentQuestion = 0;
+let userAnswers = new Array(quizData.length).fill(null);
+let totalSeconds = 2 * 60 * 60; // 2 Hours (7200 seconds)
+let timerInterval;
+document.getElementById("totalQCount").innerText = quizData.length;
+function startQuiz() {
+const name = document.getElementById("studentName").value.trim();
+if (!name) {
+alert("Please enter the student's name before starting!");
+return;
+}
+document.getElementById("resStudentName").innerText = Report Card: ${name};
+document.getElementById("startScreen").classList.add("hidden");
+document.getElementById("quizScreen").classList.remove("hidden");
+buildPalette();
+loadQuestion(0);
+startTimer();
+}
+function startTimer() {
+timerInterval = setInterval(() => {
+totalSeconds--;
+let hrs = Math.floor(totalSeconds / 3600);
+let mins = Math.floor((totalSeconds % 3600) / 60);
+let secs = totalSeconds % 60;
+document.getElementById("timerDisplay").innerText =
+${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')};
+if (totalSeconds <= 300) { // Last 5 mins warning
+document.getElementById("timerDisplay").style.background = "#d90429";
+}
+if (totalSeconds <= 0) {
+clearInterval(timerInterval);
+alert("Time is up! Your test is being submitted automatically.");
+submitQuiz();
+}
+}, 1000);
+}
+function buildPalette() {
+const palette = document.getElementById("questionPalette");
+palette.innerHTML = "";
+quizData.forEach((_, idx) => {
+const btn = document.createElement("button");
+btn.className = "palette-btn";
+btn.id = pal-${idx};
+btn.innerText = idx + 1;
+btn.onclick = () => loadQuestion(idx);
+palette.appendChild(btn);
+});
+}
+function loadQuestion(index) {
+currentQuestion = index;
+const q = quizData[index];
+document.getElementById("questionNumber").innerText = Question ${index + 1} of ${quizData.length};
+const tag = document.getElementById("questionTag");
+tag.innerText = ${q.type === "PYQ" ? "CBSE PYQ" : "HARD LEVEL"} • ${q.chapter};
+tag.className = badge ${q.type === "PYQ" ? "badge-pyq" : "badge-hard"};
+document.getElementById("questionText").innerText = q.question;
+const optionsList = document.getElementById("optionsList");
+optionsList.innerHTML = "";
+q.options.forEach((opt, i) => {
+const li = document.createElement("li");
+li.className = "option-item" + (userAnswers[index] === i ? " selected" : "");
+li.innerText = ${String.fromCharCode(65 + i)}. ${opt};
+li.onclick = () => selectOption(i);
+optionsList.appendChild(li);
+});
+updatePalette();
+}
+function selectOption(optIndex) {
+userAnswers[currentQuestion] = optIndex;
+loadQuestion(currentQuestion);
+}
+function updatePalette() {
+quizData.forEach((_, idx) => {
+const btn = document.getElementById(pal-${idx});
+btn.classList.remove("active", "answered");
+if (userAnswers[idx] !== null) btn.classList.add("answered");
+if (idx === currentQuestion) btn.classList.add("active");
+});
+}
+function nextQuestion() {
+if (currentQuestion < quizData.length - 1) {
+loadQuestion(currentQuestion + 1);
+}
+}
+function prevQuestion() {
+if (currentQuestion > 0) {
+loadQuestion(currentQuestion - 1);
+}
+}
+function confirmSubmit() {
+const answeredCount = userAnswers.filter(a => a !== null).length;
+if (confirm(You have answered ${answeredCount} out of ${quizData.length} questions. Are you sure you want to submit?)) {
+submitQuiz();
+}
+}
+function submitQuiz() {
+clearInterval(timerInterval);
+document.getElementById("quizScreen").classList.add("hidden");
+document.getElementById("resultScreen").classList.remove("hidden");
+let score = 0;
+const reviewContainer = document.getElementById("reviewContainer");
+reviewContainer.innerHTML = "";
+quizData.forEach((q, idx) => {
+const userAns = userAnswers[idx];
+const isCorrect = userAns === q.answer;
+if (isCorrect) score++;
+const div = document.createElement("div");
+div.className = "review-item";
+div.innerHTML = `
+Q\({idx + 1} [\){q.chapter}]: ${q.question}
+Your Answer: 
+${userAns !== null ? q.options[userAns] : "Not Attempted"}
+${!isCorrect ? <p>Correct Answer: <span class="correct-ans">${q.options[q.answer]}</span></p> : ""}
+`;
+reviewContainer.appendChild(div);
+});
+document.getElementById("scoreText").innerText = ${score} / ${quizData.length};
+const elapsed = (2 * 60 * 60) - totalSeconds;
+const minsTaken = Math.floor(elapsed / 60);
+document.getElementById("timeTakenText").innerText = Time Taken: ${minsTaken} Minutes;
+}
+</script>
+</body>
+</html>
