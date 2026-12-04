@@ -309,6 +309,44 @@ window.addEventListener("DOMContentLoaded", function() {
     if (confirm("delete all your data")) { localStorage.removeItem("mg_recs"); location.reload(); }
   });
 });
+   function renderAdminTable() {
+    let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+    recs.sort((a,b) => (b.score - a.score) || (a.time - b.time));
+    document.getElementById("allBody").innerHTML = recs.length 
+      ? recs.map((r,i) => `<tr>
+          <td>Rank ${i+1}</td>
+          <td>${r.name}</td>
+          <td>${r.score}/${r.total}</td>
+          <td>${r.tStr} <button type="button" onclick="editTime(${r.id})" style="font-size:11px; padding:2px 6px; margin-left:4px; cursor:pointer;">Edit</button></td>
+          <td>${r.date} <button type="button" onclick="deleteRecord(${r.id})" style="font-size:11px; padding:2px 6px; margin-left:4px; background:#c0392b; color:#fff; border:none; border-radius:3px; cursor:pointer;">Delete</button></td>
+        </tr>`).join("") 
+      : "<tr><td colspan=5>No Record Found</td></tr>";
+  }
+
+  window.editTime = function(id) {
+    let newMins = prompt("Enter updated time in minutes (e.g. 55):");
+    if (newMins && !isNaN(newMins)) {
+      let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+      let idx = recs.findIndex(r => r.id === id);
+      if (idx !== -1) {
+        recs[idx].time = parseInt(newMins) * 60;
+        recs[idx].tStr = newMins + "m 0s";
+        localStorage.setItem("mg_recs", JSON.stringify(recs));
+        renderAdminTable();
+        alert("Student time updated!");
+      }
+    }
+  };
+
+  window.deleteRecord = function(id) {
+    if (confirm("Are you sure you want to delete this student's record?")) {
+      let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+      recs = recs.filter(r => r.id !== id);
+      localStorage.setItem("mg_recs", JSON.stringify(recs));
+      renderAdminTable();
+    }
+  };
+
 
 </script>
 </body>
