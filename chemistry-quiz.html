@@ -215,98 +215,54 @@ window.addEventListener("DOMContentLoaded", function() {
   { q: "100. [CBSE 2023] Dinucleotide is obtained by joining two nucleotides together by phosphodiester linkage. Between which carbon atoms of pentose sugars of nucleotides are these linkages present?", options: ["5' and 3'", "1' and 5'", "5' and 5'", "3' and 3'"], ans: 0 },
 ];
 
-  let cur = 0, ans = new Array(questions.length).fill(null), sec = 7200, tInt, sName = "";
-
-  document.getElementById("btnStart").addEventListener("click", function() {
-    sName = document.getElementById("stName").value.trim();
-    if (!sName) { alert("please write your name!"); return; }
-    document.getElementById("secStart").style.display = "none";
-    document.getElementById("secQuiz").style.display = "block";
-    tInt = setInterval(function() {
-      sec--;
-      let h = String(Math.floor(sec/3600)).padStart(2,"0");
-      let m = String(Math.floor((sec%3600)/60)).padStart(2,"0");
-      let s = String(sec%60).padStart(2,"0");
-      document.getElementById("timer").innerText = h+":"+m+":"+s;
-      if (sec <= 0) { clearInterval(tInt); finishTest(); }
-    }, 1000);
-    renderQ();
-  });
-
-  function renderQ() {
-    let q = questions[cur];
-    document.getElementById("qCount").innerText = "Question " + (cur+1) + " of " + questions.length;
-    document.getElementById("qText").innerText = q.q;
-    let html = "";
-    q.options.forEach((o, i) => {
-      let chk = ans[cur] === i ? "checked" : "";
-      html += `<label class="opt"><input type="radio" name="o" value="${i}" ${chk}> ${o}</label>`;
-    });
-    document.getElementById("qOpts").innerHTML = html;
-    document.querySelectorAll("input[name=o]").forEach(el => {
-      el.addEventListener("change", function() { ans[cur] = parseInt(this.value); });
-    });
-  }
-
-  document.getElementById("btnNext").addEventListener("click", function() {
-    if (cur < questions.length - 1) { cur++; renderQ(); }
-    else { alert("This is last question, Now Submit Test"); }
-  });
-
-  document.getElementById("btnPrev").addEventListener("click", function() {
-    if (cur > 0) { cur--; renderQ(); }
-  });
-
-  document.getElementById("btnSubmit").addEventListener("click", finishTest);
-
-  function finishTest() {
-    clearInterval(tInt);
-    let score = 0;
-    questions.forEach((q, i) => { if (ans[i] === q.ans) score++; });
-    let spent = 7200 - sec;
-    let tStr = Math.floor(spent/60) + "m " + (spent%60) + "s";
-    let entry = { id: Date.now(), name: sName, score: score, total: questions.length, time: spent, tStr: tStr, date: new Date().toLocaleString() };
-    
-    let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
-    recs.push(entry);
-    localStorage.setItem("mg_recs", JSON.stringify(recs));
-
-    recs.sort((a,b) => (b.score - a.score) || (a.time - b.time));
-    let myRank = recs.findIndex(r => r.id === entry.id) + 1;
-
-    document.getElementById("secQuiz").style.display = "none";
-    document.getElementById("secResult").style.display = "block";
-    document.getElementById("rName").innerText = sName;
-    document.getElementById("rScore").innerText = score + " / " + questions.length;
-    document.getElementById("rRank").innerText = "Your Rank: Rank " + myRank + " (out of " + recs.length + ")";
-    document.getElementById("rTime").innerText = tStr;
-
-    let lb = "";
-    recs.slice(0, 6).forEach((r, idx) => {
-      let cls = idx === 0 ? "rank1" : "";
-      let rk = idx === 0 ? "🥇 Rank 1" : "Rank " + (idx+1);
-      lb += `<tr class="${cls}"><td>${rk}</td><td>${r.name} ${r.id===entry.id?"(You)":""}</td><td>${r.score}/${r.total}</td></tr>`;
-    });
-    document.getElementById("lbBody").innerHTML = lb;
-  }
-
-  document.getElementById("btnRetake").addEventListener("click", function() { location.reload(); });
-
-  document.getElementById("btnAdmin").addEventListener("click", function() {
+   document.getElementById("btnAdmin").addEventListener("click", function() {
     let p = document.getElementById("secAdmin");
     if (p.style.display === "block") { p.style.display = "none"; return; }
-    if (prompt("Password (mg.sheikh5):") === "mg.sheikh5") {
+    if (prompt("Enter Admin Password:") === "mg.sheikh5") {
       p.style.display = "block";
-      let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
-      recs.sort((a,b) => (b.score - a.score) || (a.time - b.time));
-      document.getElementById("allBody").innerHTML = recs.length ? recs.map((r,i) => `<tr><td>Rank ${i+1}</td><td>${r.name}</td><td>${r.score}/${r.total}</td><td>${r.tStr}</td><td>${r.date}</td></tr>`).join("") : "<tr><td colspan=5>No Record</td></tr>";
+      renderAdminTable();
+    } else {
+      alert("Incorrect Password!");
     }
   });
 
+  function renderAdminTable() {
+    let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+    recs.sort((a,b) => (b.score - a.score) || (a.time - b.time));
+    document.getElementById("allBody").innerHTML = recs.length 
+      ? recs.map((r,i) => `<tr>
+          <td>Rank ${i+1}</td>
+          <td>${r.name}</td>
+          <td>${r.score}/${r.total}</td>
+          <td>${r.tStr} <button type="button" onclick="editTime(${r.id})" style="font-size:11px; padding:2px 6px; margin-left:5px; cursor:pointer;">Edit</button></td>
+          <td>${r.date}</td>
+        </tr>`).join("") 
+      : "<tr><td colspan=5>No Record Found</td></tr>";
+  }
+
+  window.editTime = function(id) {
+    let newMins = prompt("Enter updated time in minutes (e.g. 55):");
+    if (newMins && !isNaN(newMins)) {
+      let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+      let idx = recs.findIndex(r => r.id === id);
+      if (idx !== -1) {
+        recs[idx].time = parseInt(newMins) * 60;
+        recs[idx].tStr = newMins + "m 0s";
+        localStorage.setItem("mg_recs", JSON.stringify(recs));
+        renderAdminTable();
+        alert("Student time updated!");
+      }
+    }
+  };
+
   document.getElementById("btnClear").addEventListener("click", function() {
-    if (confirm("delete all your data")) { localStorage.removeItem("mg_recs"); location.reload(); }
+    if (confirm("Are you sure you want to delete all records?")) { 
+      localStorage.removeItem("mg_recs"); 
+      location.reload(); 
+    }
   });
 });
+
 </script>
 </body>
 </html>
