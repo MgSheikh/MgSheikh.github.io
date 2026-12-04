@@ -2,22 +2,47 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style>
-  body { font-family: Arial, sans-serif; background: #eef2f5; margin: 0; padding: 15px; color: #222; }
-  .box { max-width: 750px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
-  .timer { font-size: 20px; font-weight: bold; color: #c0392b; background: #fdedec; padding: 6px 14px; border-radius: 5px; border: 1px solid #e6b0aa; }
-  .btn { background: #1a5276; color: #fff; border: none; padding: 10px 18px; font-size: 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #eef2f5; margin: 0; padding: 12px; color: #222; line-height: 1.5; }
+  .box { max-width: 820px; width: 100%; margin: auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 14px; margin-bottom: 20px; gap: 12px; }
+  .header h2 { margin: 0; color: #1a5276; font-size: 22px; }
+  .timer { font-size: 19px; font-weight: bold; color: #c0392b; background: #fdedec; padding: 8px 16px; border-radius: 6px; border: 1px solid #e6b0aa; white-space: nowrap; }
+  .btn { background: #1a5276; color: #fff; border: none; padding: 12px 20px; font-size: 15px; border-radius: 6px; cursor: pointer; font-weight: 600; text-align: center; }
+  .btn:hover { background: #154360; }
   .btn-green { background: #27ae60; }
-  .btn-red { background: #c0392b; font-size: 12px; padding: 6px 10px; }
-  input[type="text"] { width: 100%; padding: 10px; margin: 8px 0 15px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
-  .opt { display: block; background: #f8f9fa; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; }
-  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-  th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+  .btn-red { background: #c0392b; font-size: 13px; padding: 8px 12px; }
+  input[type="text"] { width: 100%; padding: 12px; margin: 8px 0 16px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; background: #f8f9fa; padding: 13px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; font-size: 15px; }
+  .opt:hover { background: #e8f4f8; border-color: #1a5276; }
+  .opt input[type="radio"] { margin-top: 4px; transform: scale(1.2); }
+  .nav-buttons { margin-top: 22px; display: flex; justify-content: space-between; gap: 10px; }
+  .table-wrap { width: 100%; overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; min-width: 300px; }
+  th, td { border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 14px; }
   th { background: #1a5276; color: #fff; }
   .rank1 { background: #fcf3cf; font-weight: bold; }
+  .rank2 { background: #f2f4f4; font-weight: bold; }
+  .rank3 { background: #fae5d3; font-weight: bold; }
+  .admin-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  @media (max-width: 768px) {
+    .box { padding: 18px; }
+    .header h2 { font-size: 19px; }
+  }
+  @media (max-width: 540px) {
+    body { padding: 8px; }
+    .box { padding: 15px; border-radius: 8px; }
+    .header { flex-direction: column; align-items: flex-start; }
+    .timer { width: 100%; text-align: center; font-size: 18px; }
+    .nav-buttons { flex-direction: column; }
+    .nav-buttons .btn, #btnStart, #btnRetake { width: 100%; }
+    th, td { padding: 8px; font-size: 13px; }
+  }
 </style>
+
 </head>
 <body>
 <div class="box">
@@ -42,11 +67,12 @@
     <p id="qCount" style="color:#555; font-weight:bold;"></p>
     <h3 id="qText"></h3>
     <div id="qOpts"></div>
-    <div style="margin-top:20px; display:flex; justify-content:space-between;">
-      <button type="button" class="btn" id="btnPrev">Previous</button>
-      <button type="button" class="btn" id="btnNext">Save & Next</button>
-      <button type="button" class="btn btn-green" id="btnSubmit">Submit Test</button>
-    </div>
+    <div class="nav-buttons">
+  <button type="button" class="btn" id="btnPrev">Previous</button>
+  <button type="button" class="btn" id="btnNext">Save & Next</button>
+  <button type="button" class="btn btn-green" id="btnSubmit">Submit Test</button>
+</div>
+
   </div>
 
   <div id="secResult" style="display:none;">
@@ -57,21 +83,25 @@
       <p style="background:#f39c12; color:#fff; display:inline-block; padding:5px 15px; border-radius:15px; font-weight:bold;" id="rRank"></p>
       <p><b>Time Taken:</b> <span id="rTime"></span></p>
     </div>
-    <h3>🏆 Top 6 Students Leaderboard</h3>
-    <table>
-      <thead><tr><th>Rank</th><th>Student Name</th><th>Score</th></tr></thead>
-      <tbody id="lbBody"></tbody>
-    </table>
+        <h3>Top 6 Students Leaderboard</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rank</th><th>Student Name</th><th>Score</th></tr></thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
     <br><button type="button" class="btn" id="btnRetake">Retake Test</button>
   </div>
 
-  <div style="margin-top:30px; border-top:1px dashed #ccc; padding-top:10px; text-align:center;">
+
+    <div style="margin-top:30px; border-top:1px dashed #ccc; padding-top:10px; text-align:center;">
     <button type="button" id="btnAdmin" style="background:none; border:none; color:#666; text-decoration:underline; cursor:pointer;">Teacher Check: View test data? (Admin)</button>
     <div id="secAdmin" style="display:none; margin-top:15px; text-align:left;">
-      <div style="display:flex; justify-content:space-between;">
+      <div class="admin-header">
         <b>All Students Record</b>
         <button type="button" class="btn btn-red" id="btnClear">Clear Data</button>
       </div>
+
       <table>
         <thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Time</th><th>Date</th></tr></thead>
         <tbody id="allBody"></tbody>
