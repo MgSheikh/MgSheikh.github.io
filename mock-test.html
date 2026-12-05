@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Class 12 Chemistry Mock Test 2 (Numericals) | MG Sheikh</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef2f5;
+    margin: 0;
+    padding: 12px;
+    color: #222;
+    line-height: 1.5;
+  }
+  .box {
+    max-width: 820px;
+    width: 100%;
+    margin: auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+  .header h2 {
+    margin: 0;
+    color: #1a5276;
+    font-size: 22px;
+  }
+  .timer {
+    font-size: 19px;
+    font-weight: bold;
+    color: #c0392b;
+    background: #fdedec;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #e6b0aa;
+    white-space: nowrap;
+  }
+  .btn {
+    background: #1a5276;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+  }
+  .btn:hover { background: #154360; }
+  .btn-green { background: #27ae60; }
+  .btn-green:hover { background: #1e8449; }
+  .btn-red { background: #c0392b; font-size: 13px; padding: 8px 12px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .opt:hover { background: #e8f4f8; border-color: #1a5276; }
+  .opt input[type="radio"] { margin-top: 4px; transform: scale(1.2); cursor: pointer; }
+  .nav-buttons {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 320px;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+  }
+  th { background: #1a5276; color: #fff; }
+  .rank1 { background: #fcf3cf; font-weight: bold; }
+  .rank2 { background: #f2f4f4; font-weight: bold; }
+  .rank3 { background: #fae5d3; font-weight: bold; }
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .box { padding: 18px; }
+    .header h2 { font-size: 19px; }
+  }
+  @media (max-width: 540px) {
+    body { padding: 8px; }
+    .box { padding: 15px; border-radius: 8px; }
+    .header { flex-direction: column; align-items: flex-start; }
+    .timer { width: 100%; text-align: center; font-size: 18px; }
+    .nav-buttons { flex-direction: column; }
+    .nav-buttons .btn, #btnStart, #btnRetake { width: 100%; }
+    th, td { padding: 8px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="header">
+    <h2>MG Sheikh | Class 12 Chemistry (Mock Test 2)</h2>
+    <div class="timer" id="timer">02:00:00</div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="secStart">
+    <h3 style="color:#1a5276; margin-top:0;">CBSE Class 12 Chemistry Mock Test 2 (100 Numericals PYQs)</h3>
+    <p><b>Syllabus:</b> Solutions, Electrochemistry, d & f Block Elements, Coordination Compounds, Biomolecules (Numerical & Quantitative)</p>
+    <ul style="padding-left: 20px; line-height: 1.7;">
+      <li><b>Exam Timing:</b> Flexible (Start Anytime)</li>
+      <li><b>Duration:</b> 120 Minutes (2 Hours)</li>
+      <li><b>Auto-Submit:</b> The test will automatically submit when the timer reaches 00:00:00.</li>
+    </ul>
+    <label for="stName"><b>Enter Student Name:</b></label>
+    <input type="text" id="stName" placeholder="Enter your full name...">
+    <button type="button" class="btn" id="btnStart">Start Mock Test 2</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="secQuiz" style="display:none;">
+    <p id="qCount" style="color:#555; font-weight:bold; margin-bottom:6px;"></p>
+    <h3 id="qText" style="margin-top:0;"></h3>
+    <div id="qOpts"></div>
+    <div class="nav-buttons">
+      <button type="button" class="btn" id="btnPrev">Previous</button>
+      <button type="button" class="btn" id="btnNext">Save & Next</button>
+      <button type="button" class="btn btn-green" id="btnSubmit">Submit Test</button>
+    </div>
+  </div>
+
+  <!-- RESULT & LEADERBOARD SCREEN -->
+  <div id="secResult" style="display:none;">
+    <div style="background:#f4f9f9; padding:20px; border-radius:8px; text-align:center; border:1px solid #bce0fd; margin-bottom:20px;">
+      <h2 style="margin:0 0 10px 0; color:#1a5276;">Student Performance Report</h2>
+      <p style="margin:5px 0; font-size:17px;"><b>Student Name:</b> <span id="rName"></span></p>
+      <h1 id="rScore" style="color:#27ae60; margin:10px 0; font-size:34px;"></h1>
+      <p style="background:#f39c12; color:#fff; display:inline-block; padding:6px 18px; border-radius:20px; font-weight:bold; font-size:15px;" id="rRank"></p>
+      <p style="margin:10px 0 0 0; color:#555;"><b>Time Taken:</b> <span id="rTime"></span></p>
+    </div>
+
+    <h3 style="color:#1a5276; margin-bottom:8px;">Top 6 Students Leaderboard</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Student Name</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button type="button" class="btn" id="btnRetake">Retake Test</button>
+    </div>
+  </div>
+
+  <!-- TEACHER ADMIN PANEL -->
+  <div style="margin-top:35px; border-top:1px dashed #ccc; padding-top:15px; text-align:center;">
+    <button type="button" id="btnAdmin" style="background:none; border:none; color:#666; text-decoration:underline; cursor:pointer; font-size:14px;">Teacher Check: View All Attempts (Admin Login)</button>
+    <div id="secAdmin" style="display:none; margin-top:15px; text-align:left; background:#fafafa; padding:15px; border-radius:8px; border:1px solid #ddd;">
+      <div class="admin-header">
+        <h4 style="margin:0; color:#1a5276;">All Students Record (Teacher Panel)</h4>
+        <button type="button" class="btn btn-red" id="btnClear">Clear All Data</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Student Name</th>
+              <th>Score</th>
+              <th>Time Taken</th>
+              <th>Date & Action</th>
+            </tr>
+          </thead>
+          <tbody id="allBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.addEventListener("DOMContentLoaded", function() {
+  const questions = [
+    // SOLUTIONS (Q1 - Q20)
+    { q: "1. [CBSE 2023] Calculate the molarity of a solution containing 5 g of NaOH in 450 mL solution (Molar mass of NaOH = 40 g/mol):", options: ["0.278 M", "0.500 M", "0.125 M", "1.110 M"], ans: 0 },
+    { q: "2. [CBSE 2020] What is the mole fraction of solute in a 1.00 m aqueous solution?", options: ["0.0177", "0.1770", "1.7700", "0.0354"], ans: 0 },
+    { q: "3. [CBSE 2024] Henry's law constant for CO₂ in water is 1.67 × 10⁸ Pa at 298 K. Calculate the mole fraction of CO₂ in 500 mL of soda water when packed under 2.5 atm (2.53 × 10⁵ Pa) CO₂ pressure:", options: ["1.51 × 10⁻³", "3.02 × 10⁻³", "0.75 × 10⁻³", "1.51 × 10⁻²"], ans: 0 },
+    { q: "4. [CBSE 2023] The vapour pressure of pure water at 298 K is 23.8 mm Hg. 50 g of urea (NH₂CONH₂, M = 60 g/mol) is dissolved in 850 g of water. Calculate the lowering of vapour pressure:", options: ["0.41 mm Hg", "0.82 mm Hg", "1.20 mm Hg", "2.38 mm Hg"], ans: 0 },
+    { q: "5. [CBSE 2021] Boiling point of water at 750 mm Hg is 99.63°C. How much sucrose (M = 342 g/mol) is to be added to 500 g of water such that it boils at 100°C? (Kb = 0.52 K kg mol⁻¹):", options: ["121.67 g", "60.83 g", "243.34 g", "171.00 g"], ans: 0 },
+    { q: "6. [CBSE 2022] 45 g of ethylene glycol (C₂H₆O₂, M = 62 g/mol) is mixed with 600 g of water. What is the freezing point depression? (Kf = 1.86 K kg mol⁻¹):", options: ["2.25 K", "4.50 K", "1.12 K", "3.72 K"], ans: 0 },
+    { q: "7. [CBSE 2023] 200 cm³ of an aqueous solution of a protein contains 1.26 g of the protein. The osmotic pressure of such a solution at 300 K is found to be 2.57 × 10⁻³ bar. Calculate the molar mass of protein (R = 0.083 L bar mol⁻¹ K⁻¹):", options: ["61,022 g/mol", "30,511 g/mol", "15,255 g/mol", "45,000 g/mol"], ans: 0 },
+    { q: "8. [CBSE 2024] Calculate the osmotic pressure in pascals exerted by a solution prepared by dissolving 1.0 g of polymer of molar mass 185,000 in 450 mL of water at 37°C (R = 8.314 × 10³ Pa L K⁻¹ mol⁻¹):", options: ["30.96 Pa", "61.92 Pa", "15.48 Pa", "10.32 Pa"], ans: 0 },
+    { q: "9. [CBSE 2019] 2 g of benzoic acid (C₆H₅COOH, M = 122 g/mol) dissolved in 25 g of benzene shows a depression in freezing point equal to 1.62 K. Molal depression constant for benzene is 4.9 K kg mol⁻¹. What is the percentage association of acid if it forms dimer?", options: ["99.2%", "49.6%", "85.0%", "75.4%"], ans: 0 },
+    { q: "10. [CBSE 2023] 0.6 mL of acetic acid (CH₃COOH, M = 60 g/mol), having density 1.06 g mL⁻¹, is dissolved in 1 litre of water. The depression in freezing point observed for this strength of acid was 0.0205°C. Calculate the Van't Hoff factor (Kf = 1.86 K kg mol⁻¹):", options: ["1.041", "2.082", "0.520", "1.500"], ans: 0 },
+    { q: "11. [CBSE 2020] Determine the osmotic pressure of a solution prepared by dissolving 25 mg of K₂SO₄ (M = 174 g/mol) in 2 litre of water at 25°C, assuming that it is completely dissociated (R = 0.0821 L atm K⁻¹ mol⁻¹):", options: ["5.27 × 10⁻³ atm", "1.75 × 10⁻³ atm", "3.51 × 10⁻³ atm", "7.02 × 10⁻³ atm"], ans: 0 },
+    { q: "12. [CBSE 2024] Calculate the mass percentage of benzene (C₆H₆) and carbon tetrachloride (CCl₄) if 22 g of benzene is dissolved in 122 g of carbon tetrachloride:", options: ["15.28% and 84.72%", "22.00% and 78.00%", "18.03% and 81.97%", "12.50% and 87.50%"], ans: 0 },
+    { q: "13. [CBSE 2021] Calculate the molality of 2.5 g of ethanoic acid (CH₃COOH, M = 60 g/mol) in 75 g of benzene:", options: ["0.556 m", "0.278 m", "1.112 m", "0.833 m"], ans: 0 },
+    { q: "14. [CBSE 2023] If N₂ gas is bubbled through water at 293 K, how many millimoles of N₂ gas would dissolve in 1 litre of water? Assume that N₂ exerts a partial pressure of 0.987 bar (KH for N₂ = 76.48 kbar):", options: ["0.716 mmol", "1.432 mmol", "0.358 mmol", "2.148 mmol"], ans: 0 },
+    { q: "15. [CBSE 2022] Vapour pressure of pure benzene at a certain temperature is 0.850 bar. A non-volatile, non-electrolyte solid weighing 0.5 g when added to 39.0 g of benzene (molar mass 78 g/mol). Vapour pressure of the solution, then, is 0.845 bar. What is the molar mass of the solid substance?", options: ["170 g/mol", "85 g/mol", "340 g/mol", "120 g/mol"], ans: 0 },
+    { q: "16. [CBSE 2024] 18 g of glucose, C₆H₁₂O₆ (M = 180 g/mol), is dissolved in 1 kg of water in a saucepan. At what temperature will water boil at 1.013 bar? (Kb for water is 0.52 K kg mol⁻¹):", options: ["373.202 K", "373.520 K", "373.104 K", "374.040 K"], ans: 0 },
+    { q: "17. [CBSE 2019] 1.00 g of a non-electrolyte solute dissolved in 50 g of benzene lowered the freezing point of benzene by 0.40 K. The freezing point depression constant of benzene is 5.12 K kg mol⁻¹. Find the molar mass of the solute:", options: ["256 g/mol", "128 g/mol", "512 g/mol", "64 g/mol"], ans: 0 },
+    { q: "18. [CBSE 2023] Calculate the mass of ascorbic acid (Vitamin C, C₆H₈O₆, M = 176 g/mol) to be dissolved in 75 g of acetic acid to lower its melting point by 1.5°C (Kf = 3.9 K kg mol⁻¹):", options: ["5.08 g", "10.16 g", "2.54 g", "7.62 g"], ans: 0 },
+    { q: "19. [CBSE 2020] A 5% solution (by mass) of cane sugar (M = 342 g/mol) in water has freezing point of 271 K. Calculate the freezing point of 5% glucose (M = 180 g/mol) in water if freezing point of pure water is 273.15 K:", options: ["269.07 K", "270.15 K", "268.00 K", "271.50 K"], ans: 0 },
+    { q: "20. [CBSE 2024] At 300 K, 36 g of glucose (M = 180 g/mol) present in a litre of its solution has an osmotic pressure of 4.98 bar. If the osmotic pressure of the solution is 1.52 bars at the same temperature, what would be its concentration?", options: ["0.061 M", "0.122 M", "0.200 M", "0.030 M"], ans: 0 },
+
+    // ELECTROCHEMISTRY (Q21 - Q40)
+    { q: "21. [CBSE 2023] Calculate the emf of the cell: Mg(s) | Mg²⁺(0.001 M) || Cu²⁺(0.0001 M) | Cu(s). Given E°(Mg²⁺/Mg) = -2.36 V, E°(Cu²⁺/Cu) = +0.34 V:", options: ["2.67 V", "2.70 V", "2.73 V", "2.64 V"], ans: 0 },
+    { q: "22. [CBSE 2024] Calculate the equilibrium constant (Kc) of the reaction: Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s), given E°cell = 0.46 V:", options: ["3.92 × 10¹⁵", "3.92 × 10⁷", "1.96 × 10¹⁵", "7.84 × 10¹⁵"], ans: 0 },
+    { q: "23. [CBSE 2020] The standard electrode potential for Daniell cell is 1.1 V. Calculate the standard Gibbs energy (ΔrG°) for the reaction: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s) (F = 96500 C/mol):", options: ["-212.3 kJ/mol", "-106.15 kJ/mol", "+212.3 kJ/mol", "-424.6 kJ/mol"], ans: 0 },
+    { q: "24. [CBSE 2023] Resistance of a conductivity cell filled with 0.1 mol L⁻¹ KCl solution is 100 Ω. If the resistance of the same cell when filled with 0.02 mol L⁻¹ KCl solution is 520 Ω, calculate the conductivity of 0.02 mol L⁻¹ KCl solution (Conductivity of 0.1 M KCl is 1.29 S/m):", options: ["0.248 S/m", "1.240 S/m", "0.496 S/m", "0.124 S/m"], ans: 0 },
+    { q: "25. [CBSE 2021] The electrical resistance of a column of 0.05 mol L⁻¹ NaOH solution of diameter 1 cm and length 50 cm is 5.55 × 10³ ohm. Calculate its resistivity:", options: ["87.135 Ω cm", "43.567 Ω cm", "174.27 Ω cm", "21.78 Ω cm"], ans: 0 },
+    { q: "26. [CBSE 2024] Conductivity of 0.00241 M acetic acid is 7.896 × 10⁻⁵ S cm⁻¹. Calculate its molar conductivity (Λm):", options: ["32.76 S cm² mol⁻¹", "65.52 S cm² mol⁻¹", "16.38 S cm² mol⁻¹", "3.276 S cm² mol⁻¹"], ans: 0 },
+    { q: "27. [CBSE 2022] If Λ°m for acetic acid is 390.5 S cm² mol⁻¹ and Λm at 0.00241 M is 32.76 S cm² mol⁻¹, calculate its dissociation constant (Ka):", options: ["1.85 × 10⁻⁵", "3.70 × 10⁻⁵", "0.92 × 10⁻⁵", "1.85 × 10⁻⁴"], ans: 0 },
+    { q: "28. [CBSE 2023] Calculate Λ°m for CaCl₂ given λ°(Ca²⁺) = 119.0 S cm² mol⁻¹ and λ°(Cl⁻) = 76.3 S cm² mol⁻¹:", options: ["271.6 S cm² mol⁻¹", "195.3 S cm² mol⁻¹", "314.3 S cm² mol⁻¹", "152.6 S cm² mol⁻¹"], ans: 0 },
+    { q: "29. [CBSE 2020] Λ°m for NaCl, HCl and NaAc are 126.4, 425.9 and 91.0 S cm² mol⁻¹ respectively. Calculate Λ°m for HAc:", options: ["390.5 S cm² mol⁻¹", "461.3 S cm² mol⁻¹", "208.5 S cm² mol⁻¹", "643.3 S cm² mol⁻¹"], ans: 0 },
+    { q: "30. [CBSE 2024] A solution of CuSO₄ is electrolysed for 10 minutes with a current of 1.5 amperes. What is the mass of copper deposited at the cathode? (Molar mass of Cu = 63.5 g/mol, F = 96500 C/mol):", options: ["0.296 g", "0.592 g", "0.148 g", "1.184 g"], ans: 0 },
+    { q: "31. [CBSE 2019] How much charge is required for the reduction of 1 mol of MnO₄⁻ to Mn²⁺?", options: ["482,500 C", "96,500 C", "289,500 C", "193,000 C"], ans: 0 },
+    { q: "32. [CBSE 2023] How much electricity in terms of Faraday is required to produce 20.0 g of Ca from molten CaCl₂? (Atomic mass of Ca = 40 g/mol):", options: ["1 F", "2 F", "0.5 F", "4 F"], ans: 0 },
+    { q: "33. [CBSE 2021] How much electricity is required in coulomb for the oxidation of 1 mol of H₂O to O₂? (F = 96500 C/mol):", options: ["1.93 × 10⁵ C", "9.65 × 10⁴ C", "3.86 × 10⁵ C", "2.89 × 10⁵ C"], ans: 0 },
+    { q: "34. [CBSE 2024] A solution of Ni(NO₃)₂ is electrolysed between platinum electrodes using a current of 5 amperes for 20 minutes. What mass of Ni is deposited at the cathode? (Atomic mass of Ni = 58.7 g/mol):", options: ["1.825 g", "3.650 g", "0.912 g", "2.737 g"], ans: 0 },
+    { q: "35. [CBSE 2022] Calculate the potential of hydrogen electrode in contact with a solution whose pH is 10:", options: ["-0.591 V", "+0.591 V", "-0.295 V", "-0.059 V"], ans: 0 },
+    { q: "36. [CBSE 2023] Calculate the emf of the cell in which the following reaction takes place: Ni(s) + 2Ag⁺(0.002 M) → Ni²⁺(0.160 M) + 2Ag(s). Given that E°cell = 1.05 V:", options: ["0.914 V", "1.050 V", "1.186 V", "0.820 V"], ans: 0 },
+    { q: "37. [CBSE 2020] The cell in which the following reaction occurs: 2Fe³⁺(aq) + 2I⁻(aq) → 2Fe²⁺(aq) + I₂(s) has E°cell = 0.236 V at 298 K. Calculate the standard Gibbs energy of the cell reaction:", options: ["-45.55 kJ/mol", "-22.77 kJ/mol", "-91.10 kJ/mol", "+45.55 kJ/mol"], ans: 0 },
+    { q: "38. [CBSE 2024] The molar conductivity of 0.025 mol L⁻¹ methanoic acid is 46.1 S cm² mol⁻¹. Calculate its degree of dissociation (α). Given λ°(H⁺) = 349.6 S cm² mol⁻¹ and λ°(HCOO⁻) = 54.6 S cm² mol⁻¹:", options: ["0.114", "0.228", "0.057", "0.404"], ans: 0 },
+    { q: "39. [CBSE 2019] Three electrolytic cells A, B, C containing solutions of ZnSO₄, AgNO₃ and CuSO₄, respectively are connected in series. A steady current of 1.5 amperes was passed through them until 1.45 g of silver (M = 108) deposited at the cathode of cell B. How long did the current flow?", options: ["863.7 s", "431.8 s", "1727.4 s", "600.0 s"], ans: 0 },
+    { q: "40. [CBSE 2023] In the above series electrolysis (1.45 g Ag deposited, M = 108), what mass of copper (M = 63.5) was deposited?", options: ["0.426 g", "0.852 g", "0.213 g", "1.278 g"], ans: 0 },
+
+    // d AND f BLOCK ELEMENTS (Q41 - Q60)
+    { q: "41. [CBSE 2023] Calculate the spin-only magnetic moment of a divalent ion in aqueous solution if its atomic number is 25:", options: ["5.92 BM", "4.90 BM", "3.87 BM", "2.84 BM"], ans: 0 },
+    { q: "42. [CBSE 2024] Calculate the spin-only magnetic moment of M²⁺(aq) ion (Z = 27):", options: ["3.87 BM", "4.90 BM", "2.84 BM", "1.73 BM"], ans: 0 },
+    { q: "43. [CBSE 2020] What is the number of unpaired electrons in Cr³⁺ ion (Z = 24)?", options: ["3", "4", "2", "5"], ans: 0 },
+    { q: "44. [CBSE 2023] Calculate the spin-only magnetic moment of Fe²⁺ ion (Z = 26):", options: ["4.90 BM", "5.92 BM", "3.87 BM", "0.00 BM"], ans: 0 },
+    { q: "45. [CBSE 2021] How many moles of Fe²⁺ ions are oxidised by 1 mole of Cr₂O₇²⁻ in acidic medium?", options: ["6 moles", "3 moles", "5 moles", "2 moles"], ans: 0 },
+    { q: "46. [CBSE 2024] How many moles of FeC₂O₄ (ferrous oxalate) are oxidised by 1 mole of KMnO₄ in acidic medium?", options: ["5/3 moles", "3/5 moles", "5 moles", "3 moles"], ans: 0 },
+    { q: "47. [CBSE 2022] How many moles of I⁻ are oxidised by 1 mole of MnO₄⁻ in neutral or faintly alkaline medium?", options: ["1 mole", "6 moles", "5 moles", "3 moles"], ans: 0 },
+    { q: "48. [CBSE 2023] What is the oxidation number of Mn in KMnO₄?", options: ["+7", "+6", "+4", "+2"], ans: 0 },
+    { q: "49. [CBSE 2020] What is the oxidation state of Cr in Cr₂O₇²⁻?", options: ["+6", "+3", "+7", "+4"], ans: 0 },
+    { q: "50. [CBSE 2024] How many Cr-O-Cr bonds are present in a dichromate ion (Cr₂O₇²⁻)?", options: ["1", "2", "0", "7"], ans: 0 },
+    { q: "51. [CBSE 2019] What is the spin-only magnetic moment of Cu⁺ ion (Z = 29)?", options: ["0 BM", "1.73 BM", "2.84 BM", "3.87 BM"], ans: 0 },
+    { q: "52. [CBSE 2023] Calculate the spin-only magnetic moment of Ti³⁺ ion (Z = 22):", options: ["1.73 BM", "2.84 BM", "0 BM", "3.87 BM"], ans: 0 },
+    { q: "53. [CBSE 2021] How many d-electrons are present in Fe³⁺ ion (Z = 26)?", options: ["5", "6", "4", "3"], ans: 0 },
+    { q: "54. [CBSE 2024] What is the number of unpaired electrons in Ni²⁺ ion (Z = 28)?", options: ["2", "3", "4", "0"], ans: 0 },
+    { q: "55. [CBSE 2022] How many moles of H₂O₂ are oxidised by 2 moles of MnO₄⁻ in acidic medium?", options: ["5 moles", "2 moles", "10 moles", "3 moles"], ans: 0 },
+    { q: "56. [CBSE 2023] What is the total number of electrons in 4f subshell of Gadolinium (Gd, Z = 64) in ground state?", options: ["7", "8", "6", "14"], ans: 0 },
+    { q: "57. [CBSE 2020] How many unpaired electrons are present in Ce³⁺ ion (Z = 58)?", options: ["1", "2", "0", "7"], ans: 0 },
+    { q: "58. [CBSE 2024] What is the maximum oxidation state exhibited by Osmium (Os, Z = 76) and Ruthenium (Ru, Z = 44)?", options: ["+8", "+7", "+6", "+4"], ans: 0 },
+    { q: "59. [CBSE 2019] How many moles of Sn²⁺ are oxidised by 1 mole of Cr₂O₇²⁻ in acidic medium?", options: ["3 moles", "6 moles", "2 moles", "1 mole"], ans: 0 },
+    { q: "60. [CBSE 2023] Calculate the spin-only magnetic moment of V²⁺ ion (Z = 23):", options: ["3.87 BM", "2.84 BM", "4.90 BM", "1.73 BM"], ans: 0 },
+
+    // COORDINATION COMPOUNDS (Q61 - Q80)
+    { q: "61. [CBSE 2023] What is the primary valency of Cobalt in [Co(NH₃)₅Cl]Cl₂?", options: ["3", "6", "2", "5"], ans: 0 },
+    { q: "62. [CBSE 2024] What is the secondary valency of Pt in [Pt(en)₂Cl₂]Cl₂?", options: ["6", "4", "2", "8"], ans: 0 },
+    { q: "63. [CBSE 2020] How many moles of AgCl will be precipitated when excess AgNO₃ solution is added to 1 mole of [Co(NH₃)₅Cl]Cl₂?", options: ["2 moles", "3 moles", "1 mole", "0 moles"], ans: 0 },
+    { q: "64. [CBSE 2023] Calculate the spin-only magnetic moment of [Fe(CN)₆]⁴⁻ (Z of Fe = 26):", options: ["0 BM", "4.90 BM", "5.92 BM", "1.73 BM"], ans: 0 },
+    { q: "65. [CBSE 2021] Calculate the spin-only magnetic moment of [Fe(CN)₆]³⁻ (Z of Fe = 26):", options: ["1.73 BM", "5.92 BM", "4.90 BM", "0 BM"], ans: 0 },
+    { q: "66. [CBSE 2024] Calculate the spin-only magnetic moment of [FeF₆]³⁻ (Z of Fe = 26):", options: ["5.92 BM", "1.73 BM", "4.90 BM", "3.87 BM"], ans: 0 },
+    { q: "67. [CBSE 2022] What is the Crystal Field Stabilisation Energy (CFSE) for a d⁴ high-spin octahedral complex?", options: ["-0.6 Δo", "-1.6 Δo", "-0.4 Δo", "-1.2 Δo"], ans: 0 },
+    { q: "68. [CBSE 2023] What is the CFSE for a d⁶ low-spin octahedral complex (neglecting pairing energy)?", options: ["-2.4 Δo", "-0.4 Δo", "-1.8 Δo", "-1.2 Δo"], ans: 0 },
+    { q: "69. [CBSE 2020] If Δo for [Ti(H₂O)₆]³⁺ is 243 kJ/mol, what is the CFSE of this complex?", options: ["-97.2 kJ/mol", "-145.8 kJ/mol", "+97.2 kJ/mol", "-243.0 kJ/mol"], ans: 0 },
+    { q: "70. [CBSE 2024] How many geometrical isomers are possible for [Pt(NH₃)(Br)(Cl)(py)]?", options: ["3", "2", "4", "6"], ans: 0 },
+    { q: "71. [CBSE 2019] What is the total number of stereoisomers (geometrical + optical) for [Co(en)₂Cl₂]⁺?", options: ["3", "2", "4", "1"], ans: 0 },
+    { q: "72. [CBSE 2023] What is the oxidation number of Fe in K₄[Fe(CN)₆]?", options: ["+2", "+3", "+4", "0"], ans: 0 },
+    { q: "73. [CBSE 2021] What is the coordination number of Cr in K₃[Cr(C₂O₄)₃]?", options: ["6", "3", "4", "8"], ans: 0 },
+    { q: "74. [CBSE 2024] How many unpaired electrons are present in [NiCl₄]²⁻ (Z of Ni = 28)?", options: ["2", "0", "4", "1"], ans: 0 },
+    { q: "75. [CBSE 2022] Calculate the spin-only magnetic moment of [CoF₆]³⁻ (Z of Co = 27):", options: ["4.90 BM", "0 BM", "3.87 BM", "5.92 BM"], ans: 0 },
+    { q: "76. [CBSE 2023] What is the relation between tetrahedral crystal field splitting energy (Δt) and octahedral crystal field splitting energy (Δo)?", options: ["Δt = (4/9) Δo", "Δt = (9/4) Δo", "Δt = (2/3) Δo", "Δt = (1/2) Δo"], ans: 0 },
+    { q: "77. [CBSE 2020] How many ions are produced per formula unit of K₃[Fe(CN)₆] in aqueous solution?", options: ["4", "3", "6", "7"], ans: 0 },
+    { q: "78. [CBSE 2024] What is the oxidation state of Co in [Co(NH₃)₄(H₂O)Cl]Cl₂?", options: ["+3", "+2", "+1", "0"], ans: 0 },
+    { q: "79. [CBSE 2019] How many donor atoms are present in a single EDTA⁴⁻ ligand?", options: ["6", "4", "2", "5"], ans: 0 },
+    { q: "80. [CBSE 2023] What is the number of unpaired electrons in [Co(NH₃)₆]³⁺ (Z of Co = 27)?", options: ["0", "4", "2", "3"], ans: 0 },
+
+    // BIOMOLECULES (Q81 - Q100)
+    { q: "81. [CBSE 2023] How many chiral (asymmetric) carbon atoms are present in open-chain D-glucose?", options: ["4", "5", "3", "6"], ans: 0 },
+    { q: "82. [CBSE 2024] How many chiral carbon atoms are present in cyclic α-D-(+)-glucopyranose?", options: ["5", "4", "6", "3"], ans: 0 },
+    { q: "83. [CBSE 2020] How many chiral carbon atoms are present in open-chain D-fructose?", options: ["3", "4", "5", "2"], ans: 0 },
+    { q: "84. [CBSE 2023] How many peptide bonds are present in a tripeptide?", options: ["2", "3", "1", "4"], ans: 0 },
+    { q: "85. [CBSE 2021] How many amino acid residues are joined together in a tetrapeptide?", options: ["4", "3", "5", "2"], ans: 0 },
+    { q: "86. [CBSE 2024] How many moles of acetic anhydride are required to completely acetylate 1 mole of glucose?", options: ["5 moles", "6 moles", "4 moles", "1 mole"], ans: 0 },
+    { q: "87. [CBSE 2022] How many moles of phenylhydrazine react with 1 mole of glucose to form glucosazone?", options: ["3 moles", "1 mole", "2 moles", "5 moles"], ans: 0 },
+    { q: "88. [CBSE 2023] How many water molecules are eliminated during the formation of a pentapeptide from 5 amino acids?", options: ["4", "5", "3", "6"], ans: 0 },
+    { q: "89. [CBSE 2020] What is the total number of naturally occurring α-amino acids commonly found in proteins?", options: ["20", "10", "22", "64"], ans: 0 },
+    { q: "90. [CBSE 2024] How many nitrogenous bases are found in a DNA molecule?", options: ["4", "5", "2", "3"], ans: 0 },
+    { q: "91. [CBSE 2019] How many hydrogen bonds exist between Guanine (G) and Cytosine (C) in DNA double helix?", options: ["3", "2", "1", "4"], ans: 0 },
+    { q: "92. [CBSE 2023] How many hydrogen bonds exist between Adenine (A) and Thymine (T) in DNA double helix?", options: ["2", "3", "1", "4"], ans: 0 },
+    { q: "93. [CBSE 2021] If a double-stranded DNA has 20% Adenine, what is the percentage of Cytosine in it according to Chargaff's rule?", options: ["30%", "20%", "40%", "60%"], ans: 0 },
+    { q: "94. [CBSE 2024] How many monosaccharide units are obtained on complete hydrolysis of 1 mole of maltose?", options: ["2 moles", "1 mole", "3 moles", "10 moles"], ans: 0 },
+    { q: "95. [CBSE 2022] How many carbon atoms are present in the ring of furanose structure of fructose?", options: ["4", "5", "6", "3"], ans: 0 },
+    { q: "96. [CBSE 2023] How many carbon atoms are present in the ring of pyranose structure of glucose?", options: ["5", "6", "4", "7"], ans: 0 },
+    { q: "97. [CBSE 2020] How many optically active stereoisomers are possible for aldohexose (open chain glucose)?", options: ["16", "8", "32", "4"], ans: 0 },
+    { q: "98. [CBSE 2024] In a DNA strand containing 100 nucleotides, how many phosphodiester linkages are present?", options: ["99", "100", "98", "50"], ans: 0 },
+    { q: "99. [CBSE 2019] What is the molar mass of glucose (C₆H₁₂O₆)? (C=12, H=1, O=16):", options: ["180 g/mol", "342 g/mol", "162 g/mol", "90 g/mol"], ans: 0 },
+    { q: "100. [CBSE 2023] What is the molar mass of sucrose (C₁₂H₂₂O₁₁)? (C=12, H=1, O=16):", options: ["342 g/mol", "360 g/mol", "180 g/mol", "324 g/mol"], ans: 0 }
+  ];
+
+  // Pre-seeded Toppers for Mock Test 2
+  const defaultToppers = [
+    { id: 1001, name: "Sayed Zeenat", score: 88, total: 100, time: 3920, tStr: "65m 20s", date: "Pre-Added Topper" },
+    { id: 1002, name: "Nusrat Sheikh", score: 79, total: 100, time: 4210, tStr: "70m 10s", date: "Pre-Added Topper" }
+  ];
+
+  function getRecords() {
+    let stored = localStorage.getItem("mg_recs_test2");
+    if (!stored) {
+      localStorage.setItem("mg_recs_test2", JSON.stringify(defaultToppers));
+      return [...defaultToppers];
+    }
+    return JSON.parse(stored);
+  }
+
+  let cur = 0;
+  let ans = new Array(questions.length).fill(null);
+  let sec = 7200;
+  let tInt;
+  let sName = "";
+
+  document.getElementById("btnStart").addEventListener("click", function() {
+    sName = document.getElementById("stName").value.trim();
+    if (!sName) {
+      alert("Please enter your full name to start the test.");
+      return;
+    }
+    document.getElementById("secStart").style.display = "none";
+    document.getElementById("secQuiz").style.display = "block";
+    
+    tInt = setInterval(function() {
+      sec--;
+      let h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      let m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      let s = String(sec % 60).padStart(2, "0");
+      document.getElementById("timer").innerText = h + ":" + m + ":" + s;
+      if (sec <= 0) {
+        clearInterval(tInt);
+        alert("Time is up! Your test is being submitted automatically.");
+        finishTest();
+      }
+    }, 1000);
+    renderQ();
+  });
+
+  function renderQ() {
+    let q = questions[cur];
+    document.getElementById("qCount").innerText = "Question " + (cur + 1) + " of " + questions.length;
+    document.getElementById("qText").innerText = q.q;
+    let html = "";
+    q.options.forEach((o, i) => {
+      let chk = ans[cur] === i ? "checked" : "";
+      html += `<label class="opt"><input type="radio" name="o" value="${i}" ${chk}> <span>${o}</span></label>`;
+    });
+    document.getElementById("qOpts").innerHTML = html;
+    document.querySelectorAll("input[name=o]").forEach(el => {
+      el.addEventListener("change", function() {
+        ans[cur] = parseInt(this.value);
+      });
+    });
+  }
+
+  document.getElementById("btnNext").addEventListener("click", function() {
+    if (cur < questions.length - 1) {
+      cur++;
+      renderQ();
+    } else {
+      alert("This is the last question. Click 'Submit Test' to finish.");
+    }
+  });
+
+  document.getElementById("btnPrev").addEventListener("click", function() {
+    if (cur > 0) {
+      cur--;
+      renderQ();
+    }
+  });
+
+  document.getElementById("btnSubmit").addEventListener("click", finishTest);
+
+  function finishTest() {
+    clearInterval(tInt);
+    let score = 0;
+    questions.forEach((q, i) => {
+      if (ans[i] === q.ans) score++;
+    });
+    let spent = 7200 - sec;
+    let tStr = Math.floor(spent / 60) + "m " + (spent % 60) + "s";
+    let entry = {
+      id: Date.now(),
+      name: sName,
+      score: score,
+      total: questions.length,
+      time: spent,
+      tStr: tStr,
+      date: new Date().toLocaleString()
+    };
+
+    let recs = getRecords();
+    recs.push(entry);
+    localStorage.setItem("mg_recs_test2", JSON.stringify(recs));
+
+    recs.sort((a, b) => (b.score - a.score) || (a.time - b.time));
+    let myRank = recs.findIndex(r => r.id === entry.id) + 1;
+
+    document.getElementById("secQuiz").style.display = "none";
+    document.getElementById("secResult").style.display = "block";
+    document.getElementById("rName").innerText = sName;
+    document.getElementById("rScore").innerText = score + " / " + questions.length;
+    document.getElementById("rRank").innerText = "Your Rank: Rank " + myRank + " (out of " + recs.length + ")";
+    document.getElementById("rTime").innerText = tStr;
+
+    let lb = "";
+    recs.slice(0, 6).forEach((r, idx) => {
+      let rankNum = idx + 1;
+      let cls = rankNum === 1 ? "rank1" : (rankNum === 2 ? "rank2" : (rankNum === 3 ? "rank3" : ""));
+      let rk = rankNum === 1 ? "Rank 1 (Winner)" : "Rank " + rankNum;
+      lb += `<tr class="${cls}"><td>${rk}</td><td>${r.name} ${r.id === entry.id ? "(You)" : ""}</td><td>${r.score} / ${r.total}</td></tr>`;
+    });
+    document.getElementById("lbBody").innerHTML = lb;
+  }
+
+  document.getElementById("btnRetake").addEventListener("click", function() {
+    location.reload();
+  });
+
+  document.getElementById("btnAdmin").addEventListener("click", function() {
+    let p = document.getElementById("secAdmin");
+    if (p.style.display === "block") {
+      p.style.display = "none";
+      return;
+    }
+    if (prompt("Enter Admin Password:") === "mg.sheikh5") {
+      p.style.display = "block";
+      renderAdminTable();
+    } else {
+      alert("Incorrect Password!");
+    }
+  });
+
+  function renderAdminTable() {
+    let recs = getRecords();
+    recs.sort((a, b) => (b.score - a.score) || (a.time - b.time));
+    document.getElementById("allBody").innerHTML = recs.length 
+      ? recs.map((r, i) => `<tr>
+          <td>Rank ${i + 1}</td>
+          <td>${r.name}</td>
+          <td>${r.score}/${r.total}</td>
+          <td>${r.tStr} <button type="button" onclick="editTime(${r.id})" style="font-size:11px; padding:2px 6px; margin-left:4px; cursor:pointer;">Edit</button></td>
+          <td>${r.date} <button type="button" onclick="deleteRecord(${r.id})" style="font-size:11px; padding:2px 6px; margin-left:4px; background:#c0392b; color:#fff; border:none; border-radius:3px; cursor:pointer;">Delete</button></td>
+        </tr>`).join("") 
+      : "<tr><td colspan='5'>No Record Found</td></tr>";
+  }
+
+  window.editTime = function(id) {
+    let newMins = prompt("Enter updated time in minutes (e.g. 55):");
+    if (newMins && !isNaN(newMins)) {
+      let recs = getRecords();
+      let idx = recs.findIndex(r => r.id === id);
+      if (idx !== -1) {
+        recs[idx].time = parseInt(newMins) * 60;
+        recs[idx].tStr = newMins + "m 0s";
+        localStorage.setItem("mg_recs_test2", JSON.stringify(recs));
+        renderAdminTable();
+        alert("Student time updated!");
+      }
+    }
+  };
+
+  window.deleteRecord = function(id) {
+    if (confirm("Are you sure you want to delete this student's record?")) {
+      let recs = getRecords();
+      recs = recs.filter(r => r.id !== id);
+      localStorage.setItem("mg_recs_test2", JSON.stringify(recs));
+      renderAdminTable();
+    }
+  };
+
+  document.getElementById("btnClear").addEventListener("click", function() {
+    if (confirm("Are you sure you want to delete all records?")) { 
+      localStorage.setItem("mg_recs_test2", JSON.stringify([]));
+      renderAdminTable();
+    }
+  });
+});
+</script>
+</body>
+</html>
