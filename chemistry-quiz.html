@@ -326,6 +326,37 @@ window.addEventListener("DOMContentLoaded", function() {
     { q: "100. [CBSE 2023] Dinucleotide is obtained by joining two nucleotides together by phosphodiester linkage. Between which carbon atoms of pentose sugars of nucleotides are these linkages present?", options: ["5' and 3'", "1' and 5'", "5' and 5'", "3' and 3'"], ans: 0 }
   ];
 
+  // Default Top 2 Students pre-loaded into leaderboard
+  const defaultStudents = [
+    {
+      id: 1001,
+      name: "Sayed Zeenat",
+      score: 88,
+      total: 100,
+      time: 3420,
+      tStr: "57m 0s",
+      date: "Pre-Recorded Topper"
+    },
+    {
+      id: 1002,
+      name: "Nusrat Sheikh",
+      score: 79,
+      total: 100,
+      time: 3780,
+      tStr: "63m 0s",
+      date: "Pre-Recorded Topper"
+    }
+  ];
+
+  function getRecords() {
+    let recs = JSON.parse(localStorage.getItem("mg_recs") || "null");
+    if (!recs) {
+      recs = [...defaultStudents];
+      localStorage.setItem("mg_recs", JSON.stringify(recs));
+    }
+    return recs;
+  }
+
   let cur = 0;
   let ans = new Array(questions.length).fill(null);
   let sec = 7200;
@@ -409,7 +440,7 @@ window.addEventListener("DOMContentLoaded", function() {
       date: new Date().toLocaleString()
     };
 
-    let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+    let recs = getRecords();
     recs.push(entry);
     localStorage.setItem("mg_recs", JSON.stringify(recs));
 
@@ -452,7 +483,7 @@ window.addEventListener("DOMContentLoaded", function() {
   });
 
   function renderAdminTable() {
-    let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+    let recs = getRecords();
     recs.sort((a, b) => (b.score - a.score) || (a.time - b.time));
     document.getElementById("allBody").innerHTML = recs.length 
       ? recs.map((r, i) => `<tr>
@@ -468,7 +499,7 @@ window.addEventListener("DOMContentLoaded", function() {
   window.editTime = function(id) {
     let newMins = prompt("Enter updated time in minutes (e.g. 55):");
     if (newMins && !isNaN(newMins)) {
-      let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+      let recs = getRecords();
       let idx = recs.findIndex(r => r.id === id);
       if (idx !== -1) {
         recs[idx].time = parseInt(newMins) * 60;
@@ -482,7 +513,7 @@ window.addEventListener("DOMContentLoaded", function() {
 
   window.deleteRecord = function(id) {
     if (confirm("Are you sure you want to delete this student's record?")) {
-      let recs = JSON.parse(localStorage.getItem("mg_recs") || "[]");
+      let recs = getRecords();
       recs = recs.filter(r => r.id !== id);
       localStorage.setItem("mg_recs", JSON.stringify(recs));
       renderAdminTable();
@@ -491,7 +522,7 @@ window.addEventListener("DOMContentLoaded", function() {
 
   document.getElementById("btnClear").addEventListener("click", function() {
     if (confirm("Are you sure you want to delete all records?")) { 
-      localStorage.removeItem("mg_recs"); 
+      localStorage.setItem("mg_recs", JSON.stringify([])); 
       location.reload(); 
     }
   });
