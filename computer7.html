@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBSE Class 7 HTML & CSS Mock Test (30 Questions)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 100;
+        }
+        .header h2 {
+            margin: 0;
+            color: #007bff;
+        }
+        .timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: #d9534f;
+            background: #f9d6d5;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        .question-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .options label:hover {
+            background-color: #e9ecef;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+        #result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e2f0d9;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .correct-ans {
+            color: #155724;
+            background-color: #d4edda !important;
+            font-weight: bold;
+        }
+        .wrong-ans {
+            color: #721c24;
+            background-color: #f8d7da !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>CBSE Class 7: HTML & CSS Mock Test</h2>
+        <div class="timer" id="timer">03:00</div>
+    </div>
+
+    <form id="quizForm">
+        <div id="questions-container"></div>
+        <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">Submit Test</button>
+    </form>
+
+    <div id="result-box">
+        <h2 id="score-text"></h2>
+        <p id="time-taken-text"></p>
+        <button type="button" onclick="location.reload()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">Retake Test</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "1. What does HTML stand for?", options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tabular Markup Language", "None of these"], ans: 0 },
+        { q: "2. Which tag is the root element of an HTML document?", options: ["<body>", "<head>", "<html>", "<title>"], ans: 2 },
+        { q: "3. Inside which tag is the title of a web page written?", options: ["<body>", "<head>", "<h1>", "<p>"], ans: 1 },
+        { q: "4. Which HTML tag is used to define the largest heading?", options: ["<h6>", "<head>", "<h1>", "<heading>"], ans: 2 },
+        { q: "5. How many levels of headings are available in HTML?", options: ["4", "5", "6", "7"], ans: 2 },
+        { q: "6. Which tag is used to start a new paragraph in HTML?", options: ["<para>", "<p>", "<pg>", "<br>"], ans: 1 },
+        { q: "7. Which HTML tag is used to insert a single line break?", options: ["<lb>", "<break>", "<br>", "<hr>"], ans: 2 },
+        { q: "8. Which of the following is an empty tag (has no closing tag)?", options: ["<p>", "<h1>", "<hr>", "<b>"], ans: 2 },
+        { q: "9. Which tag is used to make text bold in HTML?", options: ["<i>", "<u>", "<b>", "<bld>"], ans: 2 },
+        { q: "10. Which tag is used to display text in italics?", options: ["<italic>", "<i>", "<it>", "<il>"], ans: 1 },
+        { q: "11. Which HTML tag is used to embed an image on a web page?", options: ["<image>", "<pic>", "<img>", "<src>"], ans: 2 },
+        { q: "12. Which attribute is used with the <img> tag to specify the image path or URL?", options: ["href", "src", "link", "alt"], ans: 1 },
+        { q: "13. Which tag is used to create a hyperlink in HTML?", options: ["<link>", "<a>", "<href>", "<url>"], ans: 1 },
+        { q: "14. Which attribute specifies the destination URL in an <a> tag?", options: ["src", "name", "href", "link"], ans: 2 },
+        { q: "15. Which tag is used to create a bulleted (unordered) list?", options: ["<ol>", "<ul>", "<li>", "<bl>"], ans: 1 },
+        { q: "16. Which tag is used to create a numbered (ordered) list?", options: ["<ul>", "<nl>", "<ol>", "<list>"], ans: 2 },
+        { q: "17. Which tag defines each individual item inside a list?", options: ["<ul>", "<ol>", "<li>", "<item>"], ans: 2 },
+        { q: "18. What is the correct file extension for saving an HTML file?", options: [".txt", ".html", ".css", ".doc"], ans: 1 },
+        { q: "19. What does CSS stand for?", options: ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Colorful Style Sheets"], ans: 1 },
+        { q: "20. Which HTML tag is used to define an internal style sheet?", options: ["<css>", "<script>", "<style>", "<design>"], ans: 2 },
+        { q: "21. Which HTML attribute is used to define inline styles directly inside an element?", options: ["class", "style", "font", "css"], ans: 1 },
+        { q: "22. Which CSS property is used to change the text color of an element?", options: ["text-color", "font-color", "color", "bgcolor"], ans: 2 },
+        { q: "23. Which CSS property is used to set the background color of an element?", options: ["bgcolor", "background-color", "color-background", "back-color"], ans: 1 },
+        { q: "24. Which CSS property controls the text size?", options: ["text-size", "font-style", "font-size", "size"], ans: 2 },
+        { q: "25. Which CSS property is used to align text to the center?", options: ["align: center;", "text-align: center;", "font-align: center;", "center: text;"], ans: 1 },
+        { q: "26. Which symbol separates a CSS property from its value?", options: ["= (Equals)", "; (Semicolon)", ": (Colon)", ", (Comma)"], ans: 2 },
+        { q: "27. Which symbol is used at the end of every CSS declaration?", options: [":", ";", ".", "/"], ans: 1 },
+        { q: "28. Which of the following is the correct CSS syntax?", options: ["body {color: black;}", "{body: color=black;}", "body: color=black;", "{body; color:black}"], ans: 0 },
+        { q: "29. Which CSS property is used to change the font face (such as Arial or Verdana)?", options: ["font-type", "font-family", "font-name", "text-font"], ans: 1 },
+        { q: "30. Which HTML tag is used to link an external CSS file to a web page?", options: ["<style>", "<css>", "<link>", "<a>"], ans: 2 }
+    ];
+
+    const container = document.getElementById('questions-container');
+
+    function escapeHTML(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    quizData.forEach((item, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-block';
+        let optionsHTML = '';
+        item.options.forEach((opt, optIndex) => {
+            optionsHTML += `
+                <label id="q${index}_opt${optIndex}">
+                    <input type="radio" name="q${index}" value="${optIndex}"> ${escapeHTML(opt)}
+                </label>
+            `;
+        });
+        qDiv.innerHTML = `
+            <div class="question-title">${escapeHTML(item.q)}</div>
+            <div class="options">${optionsHTML}</div>
+        `;
+        container.appendChild(qDiv);
+    });
+
+    let totalSeconds = 180;
+    let isSubmitted = false;
+    const timerDisplay = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+        if (isSubmitted) {
+            clearInterval(countdown);
+            return;
+        }
+        totalSeconds--;
+        let minutes = Math.floor(totalSeconds / 60);
+        let seconds = totalSeconds % 60;
+        timerDisplay.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+        if (totalSeconds <= 0) {
+            clearInterval(countdown);
+            alert("Time is up! Your test has been submitted automatically.");
+            submitQuiz();
+        }
+    }, 1000);
+
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true;
+        clearInterval(countdown);
+
+        let score = 0;
+        quizData.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const correctLabel = document.getElementById(`q${index}_opt${item.ans}`);
+            correctLabel.classList.add('correct-ans');
+
+            if (selected) {
+                const selectedVal = parseInt(selected.value);
+                if (selectedVal === item.ans) {
+                    score++;
+                } else {
+                    const wrongLabel = document.getElementById(`q${index}_opt${selectedVal}`);
+                    wrongLabel.classList.add('wrong-ans');
+                }
+            }
+        });
+
+        const inputs = document.querySelectorAll('input[type="radio"]');
+        inputs.forEach(input => input.disabled = true);
+        document.getElementById('submitBtn').style.display = 'none';
+
+        const timeSpent = 180 - totalSeconds;
+        const minsSpent = Math.floor(timeSpent / 60);
+        const secsSpent = timeSpent % 60;
+
+        document.getElementById('score-text').textContent = `Your Score: ${score} / ${quizData.length}`;
+        document.getElementById('time-taken-text').textContent = `Time Taken: ${minsSpent} minute(s) ${secsSpent} second(s)`;
+        document.getElementById('result-box').style.display = 'block';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
