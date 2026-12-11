@@ -137,16 +137,15 @@
 <div class="box">
   <div class="header">
     <h2>MG Sheikh | Class 7 HTML & CSS (MOCK TEST)</h2>
-    <div class="timer" id="timer">02:00:00</div>
+    <div class="timer" id="timer">00:03:00</div>
   </div>
 
   <!-- START SCREEN -->
   <div id="secStart">
     <h3 style="color:#1a5276; margin-top:0;">CBSE Class 7 HTML & CSS Mock Test</h3>
-   <!-- <p><b>Syllabus:</b> Solutions, Electrochemistry, d & f Block Elements, Coordination Compounds, Biomolecules (Numerical & Quantitative)</p> -->
     <ul style="padding-left: 20px; line-height: 1.7;">
       <li><b>Exam Timing:</b> Flexible (Start Anytime)</li>
-      <li><b>Duration:</b> 120 Minutes (2 Hours)</li>
+      <li><b>Duration:</b> 3 Minutes (30 Questions)</li>
       <li><b>Auto-Submit:</b> The test will automatically submit when the timer reaches 00:00:00.</li>
     </ul>
     <label for="stName"><b>Enter Student Name:</b></label>
@@ -224,7 +223,7 @@
 <script>
 window.addEventListener("DOMContentLoaded", function() {
   const questions = [
-       // HTML & CSS (Q1 - Q30)
+    // HTML & CSS (Q1 - Q30)
     { q: "1. What does HTML stand for?", options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tabular Markup Language", "None of these"], ans: 0 },
     { q: "2. Which tag is the root element of an HTML document?", options: ["<body>", "<head>", "<html>", "<title>"], ans: 2 },
     { q: "3. Inside which tag is the title of a web page written?", options: ["<body>", "<head>", "<h1>", "<p>"], ans: 1 },
@@ -255,18 +254,18 @@ window.addEventListener("DOMContentLoaded", function() {
     { q: "28. Which of the following is the correct CSS syntax?", options: ["body {color: black;}", "{body: color=black;}", "body: color=black;", "{body; color:black}"], ans: 0 },
     { q: "29. Which CSS property is used to change the font face (such as Arial or Verdana)?", options: ["font-type", "font-family", "font-name", "text-font"], ans: 1 },
     { q: "30. Which HTML tag is used to link an external CSS file to a web page?", options: ["<style>", "<css>", "<link>", "<a>"], ans: 2 }
-
+  ];
 
   // Pre-seeded Toppers for Mock Test 2
   const defaultToppers = [
-    { id: 1001, name: "Sayed Zeenat", score: 81, total: 100, time: 3920, tStr: "108m 43s", date: "Pre-Added Topper" },
-    { id: 1002, name: "Nusrat Sheikh", score: 66, total: 100, time: 4210, tStr: "116m 28s", date: "Pre-Added Topper" }
+    { id: 1001, name: "Sayed Zeenat", score: 26, total: 30, time: 110, tStr: "1m 50s", date: "Pre-Added Topper" },
+    { id: 1002, name: "Nusrat Sheikh", score: 22, total: 30, time: 135, tStr: "2m 15s", date: "Pre-Added Topper" }
   ];
 
   function getRecords() {
-    let stored = localStorage.getItem("mg_recs_test2");
+    let stored = localStorage.getItem("mg_recs_class7_html");
     if (!stored) {
-      localStorage.setItem("mg_recs_test2", JSON.stringify(defaultToppers));
+      localStorage.setItem("mg_recs_class7_html", JSON.stringify(defaultToppers));
       return [...defaultToppers];
     }
     return JSON.parse(stored);
@@ -274,7 +273,7 @@ window.addEventListener("DOMContentLoaded", function() {
 
   let cur = 0;
   let ans = new Array(questions.length).fill(null);
-  let sec = 7200;
+  let sec = 180; // 3 Minutes
   let tInt;
   let sName = "";
 
@@ -306,16 +305,30 @@ window.addEventListener("DOMContentLoaded", function() {
     let q = questions[cur];
     document.getElementById("qCount").innerText = "Question " + (cur + 1) + " of " + questions.length;
     document.getElementById("qText").innerText = q.q;
-    let html = "";
+    
+    const qOpts = document.getElementById("qOpts");
+    qOpts.innerHTML = "";
+    
     q.options.forEach((o, i) => {
-      let chk = ans[cur] === i ? "checked" : "";
-      html += `<label class="opt"><input type="radio" name="o" value="${i}" ${chk}> <span>${o}</span></label>`;
-    });
-    document.getElementById("qOpts").innerHTML = html;
-    document.querySelectorAll("input[name=o]").forEach(el => {
-      el.addEventListener("change", function() {
+      const label = document.createElement("label");
+      label.className = "opt";
+      
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "o";
+      radio.value = i;
+      if (ans[cur] === i) radio.checked = true;
+      
+      radio.addEventListener("change", function() {
         ans[cur] = parseInt(this.value);
       });
+      
+      const span = document.createElement("span");
+      span.textContent = o;
+      
+      label.appendChild(radio);
+      label.appendChild(span);
+      qOpts.appendChild(label);
     });
   }
 
@@ -343,7 +356,7 @@ window.addEventListener("DOMContentLoaded", function() {
     questions.forEach((q, i) => {
       if (ans[i] === q.ans) score++;
     });
-    let spent = 7200 - sec;
+    let spent = 180 - sec;
     let tStr = Math.floor(spent / 60) + "m " + (spent % 60) + "s";
     let entry = {
       id: Date.now(),
@@ -357,7 +370,7 @@ window.addEventListener("DOMContentLoaded", function() {
 
     let recs = getRecords();
     recs.push(entry);
-    localStorage.setItem("mg_recs_test2", JSON.stringify(recs));
+    localStorage.setItem("mg_recs_class7_html", JSON.stringify(recs));
 
     recs.sort((a, b) => (b.score - a.score) || (a.time - b.time));
     let myRank = recs.findIndex(r => r.id === entry.id) + 1;
@@ -412,14 +425,14 @@ window.addEventListener("DOMContentLoaded", function() {
   }
 
   window.editTime = function(id) {
-    let newMins = prompt("Enter updated time in minutes (e.g. 55):");
+    let newMins = prompt("Enter updated time in minutes (e.g. 2):");
     if (newMins && !isNaN(newMins)) {
       let recs = getRecords();
       let idx = recs.findIndex(r => r.id === id);
       if (idx !== -1) {
         recs[idx].time = parseInt(newMins) * 60;
         recs[idx].tStr = newMins + "m 0s";
-        localStorage.setItem("mg_recs_test2", JSON.stringify(recs));
+        localStorage.setItem("mg_recs_class7_html", JSON.stringify(recs));
         renderAdminTable();
         alert("Student time updated!");
       }
@@ -430,14 +443,14 @@ window.addEventListener("DOMContentLoaded", function() {
     if (confirm("Are you sure you want to delete this student's record?")) {
       let recs = getRecords();
       recs = recs.filter(r => r.id !== id);
-      localStorage.setItem("mg_recs_test2", JSON.stringify(recs));
+      localStorage.setItem("mg_recs_class7_html", JSON.stringify(recs));
       renderAdminTable();
     }
   };
 
   document.getElementById("btnClear").addEventListener("click", function() {
     if (confirm("Are you sure you want to delete all records?")) { 
-      localStorage.setItem("mg_recs_test2", JSON.stringify([]));
+      localStorage.setItem("mg_recs_class7_html", JSON.stringify([]));
       renderAdminTable();
     }
   });
