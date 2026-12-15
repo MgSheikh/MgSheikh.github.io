@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBSE Class 10 Science Pre-Board PYQs | Mock Test</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #f0f4f8; margin: 0; padding: 20px; color: #1e293b; }
+  .container { max-width: 900px; margin: 0 auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .header h1 { margin: 0; font-size: 1.35rem; }
+  .timer-box { background: #ffffff; color: #dc2626; font-weight: bold; font-size: 1.3rem; padding: 8px 16px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .content { padding: 25px; }
+  .syllabus-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 15px 20px; border-radius: 6px; margin-bottom: 20px; }
+  .syllabus-box h2 { margin-top: 0; font-size: 1.15rem; color: #1e3a8a; }
+  .syllabus-box ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.6; }
+  .start-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+  input[type="text"] { flex: 1; min-width: 220px; padding: 12px 15px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; outline: none; }
+  input[type="text"]:focus { border-color: #2563eb; }
+  button { padding: 12px 20px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .btn-primary { background: #2563eb; color: #ffffff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: #64748b; color: #ffffff; }
+  .btn-secondary:hover { background: #475569; }
+  .btn-success { background: #16a34a; color: #ffffff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-danger { background: #dc2626; color: #ffffff; }
+  .btn-danger:hover { background: #b91c1c; }
+  .hidden { display: none !important; }
+  .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; gap: 8px; }
+  .q-badge { background: #dbeafe; color: #1e40af; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+  .q-tag { background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+  .question-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 18px; line-height: 1.55; }
+  .options-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+  .option-item { display: flex; align-items: center; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.15s; }
+  .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+  .option-item.selected { border-color: #2563eb; background: #eff6ff; font-weight: 600; }
+  .option-item input { margin-right: 12px; transform: scale(1.2); }
+  .nav-buttons { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .palette { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; max-height: 210px; overflow-y: auto; }
+  .palette-btn { width: 32px; height: 32px; padding: 0; font-size: 0.8rem; border-radius: 6px; background: #e2e8f0; color: #334155; }
+  .palette-btn.answered { background: #16a34a; color: #ffffff; }
+  .palette-btn.current { outline: 3px solid #2563eb; }
+  .report-card { text-align: center; background: #f8fafc; padding: 25px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 25px; }
+  .score-big { font-size: 2.5rem; font-weight: 800; color: #16a34a; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; color: #334155; font-weight: 700; }
+  .teacher-panel { margin-top: 30px; padding-top: 20px; border-top: 2px dashed #cbd5e1; }
+  .admin-link { color: #2563eb; text-decoration: underline; cursor: pointer; font-size: 0.9rem; background: none; padding: 0; }
+  .review-box { margin-top: 25px; text-align: left; }
+  .review-item { padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e2e8f0; }
+  .review-correct { background: #f0fdf4; border-color: #86efac; }
+  .review-wrong { background: #fef2f2; border-color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>CBSE Class 10 Science Pre-Board PYQs (MOCK TEST)</h1>
+    <div class="timer-box" id="timerDisplay">01:30:00</div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="content" id="startScreen">
+    <div class="syllabus-box">
+      <h2>CBSE Class 10: Science (Code 086) — Board PYQs Practice</h2>
+      <p><strong>Syllabus Coverage:</strong> Chemical Reactions, Acids-Bases-Salts, Metals &amp; Non-metals, Carbon Compounds, Life Processes, Control &amp; Coordination, Reproduction, Heredity, Light, Human Eye, Electricity, Magnetic Effects &amp; Our Environment</p>
+      <ul>
+        <li><strong>Question Bank:</strong> 100 Most Important CBSE Board Previous Year Questions (PYQs)</li>
+        <li><strong>Duration:</strong> 90 Minutes (01:30:00)</li>
+        <li><strong>Auto-Submit:</strong> The test will automatically submit when the timer reaches 00:00:00.</li>
+      </ul>
+    </div>
+    <div class="start-form">
+      <input type="text" id="studentNameInput" placeholder="Enter Student Name" required>
+      <button class="btn-primary" onclick="startTest()">Start Pre-Board Test</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="content hidden" id="quizScreen">
+    <div class="question-header">
+      <div>
+        <span class="q-badge" id="qNumberBadge">Question 1 of 100</span>
+        <span class="q-tag" id="qSubjectTag">Chemistry</span>
+      </div>
+      <span id="studentLabel" style="font-weight: 600; color: #475569;"></span>
+    </div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options-list" id="optionsContainer"></div>
+    <div class="nav-buttons">
+      <div>
+        <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
+        <button class="btn-primary" id="nextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+      <button class="btn-success" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+    <div class="palette" id="questionPalette"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="content hidden" id="resultScreen">
+    <div class="report-card">
+      <h2>Pre-Board Performance Report</h2>
+      <p><strong>Student Name:</strong> <span id="reportName"></span></p>
+      <div class="score-big" id="reportScore">0 / 100</div>
+      <p><strong>Time Taken:</strong> <span id="reportTime">00:00:00</span></p>
+      <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="retakeTest()">Retake Test</button>
+        <button class="btn-secondary" onclick="toggleReview()">View Detailed Answer Key</button>
+      </div>
+    </div>
+
+    <h3>Top 6 Students Leaderboard</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Student Name</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+
+    <div class="teacher-panel">
+      <button class="admin-link" onclick="toggleAdminPanel()">Teacher Check: View All Attempts (Admin Login)</button>
+      <div id="adminSection" class="hidden" style="margin-top: 15px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h4>All Students Record (Teacher Panel)</h4>
+          <button class="btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" onclick="clearAllRecords()">Clear All Data</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Student Name</th>
+              <th>Score</th>
+              <th>Time Taken</th>
+              <th>Date &amp; Action</th>
+            </tr>
+          </thead>
+          <tbody id="allRecordsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="answerReviewSection" class="review-box hidden">
+      <h3>Detailed Answer Key (All 100 PYQs)</h3>
+      <div id="reviewContainer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  // CHEMISTRY (1 - 35)
+  { tag: "Chemistry | CBSE PYQ", q: "Which of the following gases is used for storage of fresh sample of an oil for a long time?", options: ["Carbon dioxide or Oxygen", "Nitrogen or Oxygen", "Carbon dioxide or Helium", "Helium or Nitrogen"], ans: 3 },
+  { tag: "Chemistry | CBSE PYQ", q: "Electrolysis of water is a decomposition reaction. The mole ratio of hydrogen and oxygen gases liberated during electrolysis of water is:", options: ["1 : 1", "2 : 1", "4 : 1", "1 : 2"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "When lead nitrate powder is heated in a boiling tube, brown fumes are emitted. These brown fumes are of:", options: ["Lead oxide", "Nitrogen dioxide", "Oxygen", "Nitric oxide"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which of the following is an endothermic process?", options: ["Dilution of sulphuric acid", "Sublimation of dry ice", "Condensation of water vapours", "Respiration in human beings"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "In the reaction MnO2 + 4HCl -> MnCl2 + 2H2O + Cl2, which substance is oxidised?", options: ["MnO2", "HCl", "MnCl2", "H2O"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "What happens when dilute hydrochloric acid is added to iron filings?", options: ["Hydrogen gas and iron chloride are produced", "Chlorine gas and iron hydroxide are produced", "No reaction takes place", "Iron salt and water are produced"], ans: 0 },
+  { tag: "Chemistry | CBSE PYQ", q: "A white precipitate is formed when aqueous solutions of sodium sulphate and barium chloride are mixed. The precipitate is of:", options: ["Sodium chloride", "Barium sulphate", "Barium sulphide", "Sodium sulphite"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which of the following is a natural indicator?", options: ["Methyl orange", "Phenolphthalein", "Turmeric", "Bromothymol blue"], ans: 2 },
+  { tag: "Chemistry | CBSE PYQ", q: "A solution turns red litmus blue; its pH is likely to be:", options: ["1", "4", "5", "10"], ans: 3 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which acid is present in nettle sting?", options: ["Acetic acid", "Methanoic acid", "Tartaric acid", "Citric acid"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Tooth enamel is made up of which chemical compound?", options: ["Calcium carbonate", "Calcium hydroxyapatite", "Calcium sulphate", "Calcium oxide"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "What is the common name of the compound CaOCl2?", options: ["Washing soda", "Baking soda", "Bleaching powder", "Plaster of Paris"], ans: 2 },
+  { tag: "Chemistry | CBSE PYQ", q: "Plaster of Paris is obtained by heating gypsum at:", options: ["273 K", "373 K", "473 K", "573 K"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which salt is used in soda-acid fire extinguishers?", options: ["Na2CO3", "NaHCO3", "NaCl", "CaCO3"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "How many water molecules are present in one formula unit of washing soda?", options: ["2", "5", "7", "10"], ans: 3 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which of the following non-metals is a liquid at room temperature?", options: ["Carbon", "Bromine", "Phosphorus", "Sulphur"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which metal can be easily cut with a knife?", options: ["Mercury", "Sodium", "Silver", "Copper"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which of the following oxides is amphoteric in nature?", options: ["Na2O", "MgO", "Al2O3", "SO2"], ans: 2 },
+  { tag: "Chemistry | CBSE PYQ", q: "Aqua regia is a freshly prepared mixture of concentrated HCl and concentrated HNO3 in the ratio of:", options: ["3 : 1", "1 : 3", "2 : 1", "1 : 2"], ans: 0 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which of the following pairs will give displacement reactions?", options: ["NaCl solution and copper metal", "MgCl2 solution and aluminium metal", "FeSO4 solution and silver metal", "AgNO3 solution and copper metal"], ans: 3 },
+  { tag: "Chemistry | CBSE PYQ", q: "Cinnabar is an ore of which metal?", options: ["Zinc", "Mercury", "Copper", "Lead"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Stainless steel is an alloy of iron with:", options: ["Nickel and Chromium", "Copper and Zinc", "Copper and Tin", "Aluminium and Magnesium"], ans: 0 },
+  { tag: "Chemistry | CBSE PYQ", q: "Galvanisation is a method of protecting iron from rusting by coating it with a thin layer of:", options: ["Gallium", "Aluminium", "Zinc", "Silver"], ans: 2 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which of the following metals does NOT react with cold as well as hot water, but reacts with steam?", options: ["Sodium", "Calcium", "Magnesium", "Iron"], ans: 3 },
+  { tag: "Chemistry | CBSE PYQ", q: "Ethane, with the molecular formula C2H6, has:", options: ["6 covalent bonds", "7 covalent bonds", "8 covalent bonds", "9 covalent bonds"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Butanone is a four-carbon compound with the functional group:", options: ["Carboxylic acid", "Aldehyde", "Ketone", "Alcohol"], ans: 2 },
+  { tag: "Chemistry | CBSE PYQ", q: "What is the general formula of alkynes?", options: ["CnH2n+2", "CnH2n", "CnH2n-2", "CnH2n+1"], ans: 2 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which of the following is the next homologue of C3H6?", options: ["C4H8", "C4H10", "C4H6", "C2H4"], ans: 0 },
+  { tag: "Chemistry | CBSE PYQ", q: "While cooking, if the bottom of the vessel is getting blackened on the outside, it means that:", options: ["The food is not cooked completely", "The fuel is not burning completely", "The fuel is wet", "The fuel is burning completely"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which gas is evolved when ethanol reacts with sodium metal?", options: ["Oxygen", "Carbon dioxide", "Hydrogen", "Methane"], ans: 2 },
+  { tag: "Chemistry | CBSE PYQ", q: "When ethanoic acid reacts with ethanol in the presence of an acid catalyst, a sweet-smelling substance is formed called:", options: ["Soap", "Ester", "Aldehyde", "Ketone"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "How many structural isomers can you draw for pentane (C5H12)?", options: ["2", "3", "4", "5"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "The IUPAC name of CH3-CH2-CHO is:", options: ["Propanol", "Propanal", "Propanone", "Propanoic acid"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Hardness of water is caused by the presence of salts of:", options: ["Sodium and Potassium", "Calcium and Magnesium", "Iron and Copper", "Zinc and Aluminium"], ans: 1 },
+  { tag: "Chemistry | CBSE PYQ", q: "Which allotrope of carbon is a good conductor of electricity?", options: ["Diamond", "Graphite", "Fullerene", "Coal"], ans: 1 },
+
+  // BIOLOGY (36 - 70)
+  { tag: "Biology | CBSE PYQ", q: "The kidneys in human beings are a part of the system for:", options: ["Nutrition", "Respiration", "Excretion", "Transportation"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "The xylem in plants is responsible for:", options: ["Transport of water", "Transport of food", "Transport of amino acids", "Transport of oxygen"], ans: 0 },
+  { tag: "Biology | CBSE PYQ", q: "The autotrophic mode of nutrition requires:", options: ["Carbon dioxide and water", "Chlorophyll", "Sunlight", "All of the above"], ans: 3 },
+  { tag: "Biology | CBSE PYQ", q: "The breakdown of pyruvate to give carbon dioxide, water and energy takes place in:", options: ["Cytoplasm", "Mitochondria", "Chloroplast", "Nucleus"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "Which enzyme present in saliva breaks down starch into simple sugars?", options: ["Pepsin", "Trypsin", "Salivary amylase", "Lipase"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "Which chamber of the human heart receives oxygenated blood from the lungs?", options: ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "Normal systolic and diastolic blood pressure in a healthy human adult is:", options: ["120/80 mm of Hg", "80/120 mm of Hg", "140/90 mm of Hg", "100/60 mm of Hg"], ans: 0 },
+  { tag: "Biology | CBSE PYQ", q: "Opening and closing of stomatal pore depends on:", options: ["Oxygen concentration", "Temperature", "Water in guard cells", "Concentration of CO2"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "Which of the following is a plant hormone?", options: ["Insulin", "Thyroxin", "Oestrogen", "Cytokinin"], ans: 3 },
+  { tag: "Biology | CBSE PYQ", q: "The gap between two neurons is called a:", options: ["Dendrite", "Synapse", "Axon", "Impulse"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "The brain is responsible for:", options: ["Thinking", "Regulating the heart beat", "Balancing the body", "All of the above"], ans: 3 },
+  { tag: "Biology | CBSE PYQ", q: "Which part of the human brain maintains posture and equilibrium of the body?", options: ["Cerebrum", "Cerebellum", "Medulla", "Pons"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "Iodine is necessary for the synthesis of which hormone?", options: ["Adrenaline", "Thyroxin", "Auxin", "Insulin"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "Which plant hormone promotes cell division?", options: ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "Growth of pollen tube towards ovule is an example of:", options: ["Phototropism", "Geotropism", "Chemotropism", "Hydrotropism"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "Asexual reproduction takes place through budding in:", options: ["Amoeba", "Yeast", "Plasmodium", "Leishmania"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "Which of the following is NOT a part of the female reproductive system in human beings?", options: ["Ovary", "Uterus", "Vas deferens", "Fallopian tube"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "The anther contains:", options: ["Sepals", "Ovules", "Pistil", "Pollen grains"], ans: 3 },
+  { tag: "Biology | CBSE PYQ", q: "In Spirogyra, asexual reproduction takes place by:", options: ["Breaking up of filaments into smaller bits", "Division of a cell into two cells", "Division of a cell into many cells", "Formation of young cells from older cells"], ans: 0 },
+  { tag: "Biology | CBSE PYQ", q: "The embryo gets nutrition from the mother's blood with the help of a special tissue called:", options: ["Zygote", "Placenta", "Oviduct", "Cervix"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "Which of the following diseases is sexually transmitted and caused by a virus?", options: ["Gonorrhoea", "Syphilis", "HIV-AIDS", "Cholera"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "After fertilisation, the ovule develops into a:", options: ["Fruit", "Seed", "Flower", "Root"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "A Mendelian experiment consisted of breeding tall pea plants bearing violet flowers with short pea plants bearing white flowers. The progeny all bore violet flowers, but almost half of them were short. This suggests that the genetic make-up of the tall parent can be depicted as:", options: ["TTWW", "TTww", "TtWW", "TtWw"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "In human males, all the chromosomes are paired perfectly except one. This/these unpaired chromosome is/are:", options: ["Large chromosome", "Small chromosome", "Y-chromosome and X-chromosome", "Only Z-chromosome"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "What is the phenotypic ratio of a monohybrid cross in F2 generation?", options: ["9 : 3 : 3 : 1", "3 : 1", "1 : 2 : 1", "2 : 1"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "The sex of a human child is determined by:", options: ["What the mother eats during pregnancy", "The chromosomes inherited from the father", "The chromosomes inherited from the mother", "Environmental temperature"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "Which of the following groups contain only biodegradable items?", options: ["Grass, flowers and leather", "Grass, wood and plastic", "Fruit-peels, cake and lime-juice", "Both (A) and (C)"], ans: 3 },
+  { tag: "Biology | CBSE PYQ", q: "Which of the following constitute a food-chain?", options: ["Grass, wheat and mango", "Grass, goat and human", "Goat, cow and elephant", "Grass, fish and goat"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "In an ecosystem, the 10% of energy available for transfer from one trophic level to the next is in the form of:", options: ["Heat energy", "Light energy", "Chemical energy", "Mechanical energy"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "Depletion of ozone layer is mainly due to:", options: ["Chlorofluorocarbons (CFCs)", "Carbon monoxide", "Methane", "Pesticides"], ans: 0 },
+  { tag: "Biology | CBSE PYQ", q: "In a food chain, the third trophic level is always occupied by:", options: ["Carnivores", "Herbivores", "Decomposers", "Producers"], ans: 0 },
+  { tag: "Biology | CBSE PYQ", q: "Accumulation of non-biodegradable pesticides in the food chain in increasing amount at each higher trophic level is known as:", options: ["Eutrophication", "Pollution", "Biomagnification", "Accumulation"], ans: 2 },
+  { tag: "Biology | CBSE PYQ", q: "Which blood vessels have thick, elastic walls and carry blood away from the heart?", options: ["Veins", "Arteries", "Capillaries", "Vena cava"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "The structural and functional unit of kidney is:", options: ["Neuron", "Nephron", "Alveoli", "Villi"], ans: 1 },
+  { tag: "Biology | CBSE PYQ", q: "Which endocrine gland is known as the 'Master Gland'?", options: ["Thyroid", "Adrenal", "Pituitary", "Pancreas"], ans: 2 },
+
+  // PHYSICS (71 - 100)
+  { tag: "Physics | CBSE PYQ", q: "Where should an object be placed in front of a convex lens to get a real image of the size of the object?", options: ["At the principal focus of the lens", "At twice the focal length (2F1)", "At infinity", "Between optical centre and principal focus"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "A spherical mirror and a thin spherical lens have each a focal length of -15 cm. The mirror and the lens are likely to be:", options: ["Both concave", "Both convex", "The mirror is concave and the lens is convex", "The mirror is convex, but the lens is concave"], ans: 0 },
+  { tag: "Physics | CBSE PYQ", q: "No matter how far you stand from a mirror, your image appears erect. The mirror is likely to be:", options: ["Only plane", "Only concave", "Only convex", "Either plane or convex"], ans: 3 },
+  { tag: "Physics | CBSE PYQ", q: "The refractive index of diamond is 2.42. What does this mean?", options: ["Speed of light in diamond is 2.42 times faster than in air", "Speed of light in diamond is 1/2.42 times the speed of light in vacuum", "Diamond is 2.42 times denser than water", "Light bends by 2.42 degrees"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "The SI unit of power of a lens is:", options: ["Metre", "Centimetre", "Dioptre", "Watt"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "Which mirror is used by dentists to see large images of the teeth of patients?", options: ["Convex mirror", "Concave mirror", "Plane mirror", "Cylindrical mirror"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "Which mirror is preferred as a rear-view mirror in vehicles?", options: ["Concave mirror", "Convex mirror", "Plane mirror", "Parabolic mirror"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "If the magnification produced by a lens is +2, then the image is:", options: ["Real and inverted", "Virtual and erect", "Real and erect", "Virtual and inverted"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "The human eye forms the image of an object at its:", options: ["Cornea", "Iris", "Pupil", "Retina"], ans: 3 },
+  { tag: "Physics | CBSE PYQ", q: "The least distance of distinct vision for a young adult with normal vision is about:", options: ["25 m", "2.5 cm", "25 cm", "2.5 m"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "The change in focal length of an eye lens is caused by the action of the:", options: ["Pupil", "Retina", "Ciliary muscles", "Iris"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "A person cannot see distant objects clearly. His vision can be corrected by using spectacles containing:", options: ["Concave lens", "Convex lens", "Cylindrical lens", "Bifocal lens"], ans: 0 },
+  { tag: "Physics | CBSE PYQ", q: "Twinkling of stars is due to atmospheric:", options: ["Dispersion of light by water droplets", "Refraction of light by different layers of varying refractive indices", "Scattering of light by dust particles", "Internal reflection of light by clouds"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "The clear sky appears blue because:", options: ["Blue light gets absorbed in the atmosphere", "Ultraviolet radiations are absorbed in the atmosphere", "Violet and blue lights get scattered more than lights of all other colours", "Light of all other colours is scattered more than violet and blue"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "When white light passes through a glass prism, which colour bends the least?", options: ["Violet", "Blue", "Green", "Red"], ans: 3 },
+  { tag: "Physics | CBSE PYQ", q: "A piece of wire of resistance R is cut into five equal parts. These parts are then connected in parallel. If the equivalent resistance of this combination is R', then the ratio R/R' is:", options: ["1/25", "1/5", "5", "25"], ans: 3 },
+  { tag: "Physics | CBSE PYQ", q: "Which of the following terms does NOT represent electrical power in a circuit?", options: ["I^2 R", "I R^2", "V I", "V^2 / R"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "An electric bulb is rated 220 V and 100 W. When it is operated on 110 V, the power consumed will be:", options: ["100 W", "75 W", "50 W", "25 W"], ans: 3 },
+  { tag: "Physics | CBSE PYQ", q: "The SI unit of electrical resistivity is:", options: ["Ohm", "Ohm-metre", "Volt/metre", "Ampere"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "What is the commercial unit of electrical energy?", options: ["Joule", "Watt", "Kilowatt-hour (kWh)", "Volt-ampere"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "1 kWh is equal to how many Joules?", options: ["3.6 x 10^5 J", "3.6 x 10^6 J", "3.6 x 10^7 J", "3.6 x 10^4 J"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "Which instrument is used to measure electric current in a circuit?", options: ["Voltmeter", "Ammeter", "Galvanometer", "Rheostat"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "Which metal is used almost exclusively for filaments of electric bulbs?", options: ["Copper", "Nichrome", "Tungsten", "Aluminium"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "The magnetic field inside a long straight solenoid-carrying current:", options: ["Is zero", "Decreases as we move towards its end", "Increases as we move towards its end", "Is the same at all points"], ans: 3 },
+  { tag: "Physics | CBSE PYQ", q: "Which rule is used to find the direction of force experienced by a current-carrying straight conductor placed in a magnetic field?", options: ["Right-hand thumb rule", "Fleming's left-hand rule", "Fleming's right-hand rule", "Maxwell's corkscrew rule"], ans: 1 },
+  { tag: "Physics | CBSE PYQ", q: "At the time of short circuit, the current in the circuit:", options: ["Reduces substantially", "Does not change", "Increases heavily", "Varies continuously"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "What is the frequency of Alternating Current (AC) supplied in India?", options: ["220 Hz", "100 Hz", "50 Hz", "60 Hz"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "The colour of insulation on the earth wire in domestic electric circuits is generally:", options: ["Red", "Black", "Green", "Blue"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "An electric fuse works on the principle of:", options: ["Chemical effect of current", "Magnetic effect of current", "Heating effect of current", "Lighting effect of current"], ans: 2 },
+  { tag: "Physics | CBSE PYQ", q: "A positively-charged particle (alpha-particle) projected towards west is deflected towards north by a magnetic field. The direction of magnetic field is:", options: ["Towards south", "Towards east", "Downward", "Upward"], ans: 3 }
+];
+
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timerInterval = null;
+let totalSeconds = 5400; // 90 minutes (01:30:00)
+let secondsRemaining = 5400;
+let studentName = "";
+const STORAGE_KEY = "cbse_class10_science_pyq_records";
+
+function formatTime(sec) {
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function startTest() {
+  const nameInput = document.getElementById("studentNameInput").value.trim();
+  if (!nameInput) {
+    alert("Please enter the student name before starting the test.");
+    return;
+  }
+  studentName = nameInput;
+  currentIdx = 0;
+  userAnswers = new Array(questions.length).fill(null);
+  secondsRemaining = totalSeconds;
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("studentLabel").textContent = "Student: " + studentName;
+
+  buildPalette();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  document.getElementById("timerDisplay").textContent = formatTime(secondsRemaining);
+  timerInterval = setInterval(() => {
+    secondsRemaining--;
+    document.getElementById("timerDisplay").textContent = formatTime(secondsRemaining);
+    if (secondsRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Your test is being submitted automatically.");
+      submitTest();
+    }
+  }, 1000);
+}
+
+function buildPalette() {
+  const palette = document.getElementById("questionPalette");
+  palette.innerHTML = "";
+  questions.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "palette-btn";
+    btn.textContent = idx + 1;
+    btn.onclick = () => {
+      currentIdx = idx;
+      renderQuestion();
+    };
+    palette.appendChild(btn);
+  });
+}
+
+function updatePalette() {
+  const buttons = document.querySelectorAll(".palette-btn");
+  buttons.forEach((btn, idx) => {
+    btn.classList.remove("answered", "current");
+    if (userAnswers[idx] !== null) btn.classList.add("answered");
+    if (idx === currentIdx) btn.classList.add("current");
+  });
+}
+
+function renderQuestion() {
+  const qObj = questions[currentIdx];
+  document.getElementById("qNumberBadge").textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+  document.getElementById("qSubjectTag").textContent = qObj.tag;
+  document.getElementById("questionText").textContent = `${currentIdx + 1}. ${qObj.q}`;
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+  qObj.options.forEach((opt, i) => {
+    const label = document.createElement("label");
+    label.className = "option-item" + (userAnswers[currentIdx] === i ? " selected" : "");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "option";
+    radio.checked = userAnswers[currentIdx] === i;
+    radio.onchange = () => {
+      userAnswers[currentIdx] = i;
+      renderQuestion();
+    };
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(opt));
+    container.appendChild(label);
+  });
+
+  document.getElementById("prevBtn").disabled = currentIdx === 0;
+  document.getElementById("nextBtn").textContent = currentIdx === questions.length - 1 ? "Save" : "Save & Next";
+  updatePalette();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function saveAndNext() {
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    updatePalette();
+  }
+}
+
+function confirmSubmit() {
+  const unanswered = userAnswers.filter(a => a === null).length;
+  const msg = unanswered > 0
+    ? `You still have ${unanswered} unanswered question(s). Are you sure you want to submit?`
+    : "Are you sure you want to submit the test?";
+  if (confirm(msg)) {
+    submitTest();
+  }
+}
+
+function submitTest() {
+  clearInterval(timerInterval);
+  const timeTakenSec = totalSeconds - secondsRemaining;
+  const timeTakenStr = formatTime(timeTakenSec);
+
+  let score = 0;
+  questions.forEach((q, idx) => {
+    if (userAnswers[idx] === q.ans) score++;
+  });
+
+  const record = {
+    id: Date.now(),
+    name: studentName,
+    score: score,
+    total: questions.length,
+    timeSec: timeTakenSec,
+    timeStr: timeTakenStr,
+    date: new Date().toLocaleString()
+  };
+
+  const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  records.push(record);
+  records.sort((a, b) => b.score - a.score || a.timeSec - b.timeSec);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("reportName").textContent = studentName;
+  document.getElementById("reportScore").textContent = `${score} / ${questions.length}`;
+  document.getElementById("reportTime").textContent = timeTakenStr;
+
+  renderTables();
+  renderReview();
+}
+
+function renderTables() {
+  const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  const lbBody = document.getElementById("leaderboardBody");
+  lbBody.innerHTML = "";
+  records.slice(0, 6).forEach((r, idx) => {
+    lbBody.innerHTML += `<tr><td>#${idx + 1}</td><td>${r.name}</td><td>${r.score} / ${r.total}</td></tr>`;
+  });
+
+  const allBody = document.getElementById("allRecordsBody");
+  allBody.innerHTML = "";
+  records.forEach((r, idx) => {
+    allBody.innerHTML += `<tr>
+      <td>#${idx + 1}</td>
+      <td>${r.name}</td>
+      <td>${r.score} / ${r.total}</td>
+      <td>${r.timeStr}</td>
+      <td>${r.date} <button class="btn-danger" style="padding:3px 8px; font-size:0.75rem; margin-left:6px;" onclick="deleteRecord(${r.id})">Delete</button></td>
+    </tr>`;
+  });
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderReview() {
+  const container = document.getElementById("reviewContainer");
+  container.innerHTML = "";
+  questions.forEach((q, idx) => {
+    const userAns = userAnswers[idx];
+    const isCorrect = userAns === q.ans;
+    const div = document.createElement("div");
+    div.className = "review-item " + (isCorrect ? "review-correct" : "review-wrong");
+    div.innerHTML = `
+      <strong>Q${idx + 1} [${q.tag}]. ${escapeHtml(q.q)}</strong><br>
+      Your Answer: ${userAns !== null ? escapeHtml(q.options[userAns]) : "<em>Not Answered</em>"}<br>
+      Correct Answer: <strong>${escapeHtml(q.options[q.ans])}</strong>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleReview() {
+  document.getElementById("answerReviewSection").classList.toggle("hidden");
+}
+
+function toggleAdminPanel() {
+  const adminSec = document.getElementById("adminSection");
+  if (adminSec.classList.contains("hidden")) {
+    const pwd = prompt("Enter Admin Password (Default: admin123):");
+    if (pwd === "admin123") {
+      adminSec.classList.remove("hidden");
+    } else if (pwd !== null) {
+      alert("Incorrect password!");
+    }
+  } else {
+    adminSec.classList.add("hidden");
+  }
+}
+
+function deleteRecord(id) {
+  let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  records = records.filter(r => r.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  renderTables();
+}
+
+function clearAllRecords() {
+  if (confirm("Are you sure you want to delete all student records?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderTables();
+  }
+}
+
+function retakeTest() {
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("answerReviewSection").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+  document.getElementById("timerDisplay").textContent = "01:30:00";
+}
+</script>
+</body>
+</html>
