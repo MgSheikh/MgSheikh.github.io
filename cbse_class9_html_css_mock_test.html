@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBSE Class 9 HTML & CSS | Mock Test</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #f0f4f8; margin: 0; padding: 20px; color: #1e293b; }
+  .container { max-width: 850px; margin: 0 auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .header h1 { margin: 0; font-size: 1.4rem; }
+  .timer-box { background: #ffffff; color: #dc2626; font-weight: bold; font-size: 1.3rem; padding: 8px 16px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .content { padding: 25px; }
+  .syllabus-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 15px 20px; border-radius: 6px; margin-bottom: 20px; }
+  .syllabus-box h2 { margin-top: 0; font-size: 1.15rem; color: #1e3a8a; }
+  .syllabus-box ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.6; }
+  .start-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+  input[type="text"] { flex: 1; min-width: 220px; padding: 12px 15px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; outline: none; }
+  input[type="text"]:focus { border-color: #2563eb; }
+  button { padding: 12px 20px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .btn-primary { background: #2563eb; color: #ffffff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: #64748b; color: #ffffff; }
+  .btn-secondary:hover { background: #475569; }
+  .btn-success { background: #16a34a; color: #ffffff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-danger { background: #dc2626; color: #ffffff; }
+  .btn-danger:hover { background: #b91c1c; }
+  .hidden { display: none !important; }
+  .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+  .q-badge { background: #dbeafe; color: #1e40af; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+  .question-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 18px; line-height: 1.5; }
+  .options-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+  .option-item { display: flex; align-items: center; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.15s; }
+  .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+  .option-item.selected { border-color: #2563eb; background: #eff6ff; font-weight: 600; }
+  .option-item input { margin-right: 12px; transform: scale(1.2); }
+  .nav-buttons { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; }
+  .palette-btn { width: 34px; height: 34px; padding: 0; font-size: 0.85rem; border-radius: 6px; background: #e2e8f0; color: #334155; }
+  .palette-btn.answered { background: #16a34a; color: #ffffff; }
+  .palette-btn.current { outline: 3px solid #2563eb; }
+  .report-card { text-align: center; background: #f8fafc; padding: 25px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 25px; }
+  .score-big { font-size: 2.5rem; font-weight: 800; color: #16a34a; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; color: #334155; font-weight: 700; }
+  .teacher-panel { margin-top: 30px; padding-top: 20px; border-top: 2px dashed #cbd5e1; }
+  .admin-link { color: #2563eb; text-decoration: underline; cursor: pointer; font-size: 0.9rem; background: none; padding: 0; }
+  .review-box { margin-top: 25px; text-align: left; }
+  .review-item { padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e2e8f0; }
+  .review-correct { background: #f0fdf4; border-color: #86efac; }
+  .review-wrong { background: #fef2f2; border-color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>CBSE Class 9 HTML &amp; CSS (MOCK TEST)</h1>
+    <div class="timer-box" id="timerDisplay">00:05:00</div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="content" id="startScreen">
+    <div class="syllabus-box">
+      <h2>CBSE Class 9: HTML &amp; CSS (Web Designing)</h2>
+      <p><strong>Syllabus:</strong> HTML Tags, Lists, Images, Links, Tables, Forms, CSS Types (Inline, Internal, External), Selectors, Colors, Fonts, Borders &amp; Box Model</p>
+      <ul>
+        <li><strong>Exam Timing:</strong> Flexible (Start Anytime)</li>
+        <li><strong>Duration:</strong> 5 Minutes (50 Questions)</li>
+        <li><strong>Auto-Submit:</strong> The test will automatically submit when the timer reaches 00:00:00.</li>
+      </ul>
+    </div>
+    <div class="start-form">
+      <input type="text" id="studentNameInput" placeholder="Enter Student Name" required>
+      <button class="btn-primary" onclick="startTest()">Start Mock Test</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="content hidden" id="quizScreen">
+    <div class="question-header">
+      <span class="q-badge" id="qNumberBadge">Question 1 of 50</span>
+      <span id="studentLabel" style="font-weight: 600; color: #475569;"></span>
+    </div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options-list" id="optionsContainer"></div>
+    <div class="nav-buttons">
+      <div>
+        <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
+        <button class="btn-primary" id="nextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+      <button class="btn-success" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+    <div class="palette" id="questionPalette"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="content hidden" id="resultScreen">
+    <div class="report-card">
+      <h2>Student Performance Report</h2>
+      <p><strong>Student Name:</strong> <span id="reportName"></span></p>
+      <div class="score-big" id="reportScore">0 / 50</div>
+      <p><strong>Time Taken:</strong> <span id="reportTime">00:00</span></p>
+      <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="retakeTest()">Retake Test</button>
+        <button class="btn-secondary" onclick="toggleReview()">View Answer Key</button>
+      </div>
+    </div>
+
+    <h3>Top 6 Students Leaderboard</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Student Name</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+
+    <div class="teacher-panel">
+      <button class="admin-link" onclick="toggleAdminPanel()">Teacher Check: View All Attempts (Admin Login)</button>
+      <div id="adminSection" class="hidden" style="margin-top: 15px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h4>All Students Record (Teacher Panel)</h4>
+          <button class="btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" onclick="clearAllRecords()">Clear All Data</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Student Name</th>
+              <th>Score</th>
+              <th>Time Taken</th>
+              <th>Date &amp; Action</th>
+            </tr>
+          </thead>
+          <tbody id="allRecordsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="answerReviewSection" class="review-box hidden">
+      <h3>Detailed Answer Key</h3>
+      <div id="reviewContainer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { q: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tabular Markup Language", "Hyperlinks and Text Markup Language"], ans: 0 },
+  { q: "What does CSS stand for?", options: ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Colorful Style Sheets"], ans: 1 },
+  { q: "Which HTML tag is used to define the root of an HTML document?", options: ["<head>", "<body>", "<html>", "<title>"], ans: 2 },
+  { q: "Which tag contains metadata and the title of an HTML document?", options: ["<body>", "<head>", "<footer>", "<section>"], ans: 1 },
+  { q: "Which HTML tag creates the largest heading?", options: ["<h6>", "<h3>", "<h1>", "<head>"], ans: 2 },
+  { q: "Which HTML tag is used to insert a line break?", options: ["<lb>", "<break>", "<br>", "<hr>"], ans: 2 },
+  { q: "Which HTML tag is used to draw a horizontal rule/line?", options: ["<line>", "<hr>", "<hl>", "<br>"], ans: 1 },
+  { q: "Which tag is used to create an unordered (bulleted) list?", options: ["<ol>", "<ul>", "<li>", "<dl>"], ans: 1 },
+  { q: "Which tag is used to create an ordered (numbered) list?", options: ["<ul>", "<ol>", "<list>", "<dl>"], ans: 1 },
+  { q: "Which attribute of <ol> specifies the starting number?", options: ["begin", "first", "start", "init"], ans: 2 },
+  { q: "Which tag is used to embed an image in an HTML web page?", options: ["<image>", "<pic>", "<img>", "<src>"], ans: 2 },
+  { q: "Which attribute of <img> specifies the path of the image file?", options: ["href", "src", "link", "alt"], ans: 1 },
+  { q: "Which attribute of <img> provides alternative text if the image cannot be displayed?", options: ["title", "alt", "name", "desc"], ans: 1 },
+  { q: "Which tag is used to create a hyperlink in HTML?", options: ["<link>", "<a>", "<href>", "<url>"], ans: 1 },
+  { q: "Which attribute of the <a> tag specifies the destination URL?", options: ["src", "link", "href", "target"], ans: 2 },
+  { q: "Which value of the target attribute opens a link in a new browser tab?", options: ["_self", "_blank", "_parent", "_top"], ans: 1 },
+  { q: "Which tag defines a table row in HTML?", options: ["<td>", "<th>", "<tr>", "<row>"], ans: 2 },
+  { q: "Which tag defines a table header cell (bold and centered by default)?", options: ["<td>", "<th>", "<tr>", "<thead>"], ans: 1 },
+  { q: "Which attribute merges multiple columns into one cell in an HTML table?", options: ["rowspan", "colspan", "merge", "span"], ans: 1 },
+  { q: "Which attribute merges multiple rows into one cell in an HTML table?", options: ["colspan", "rowspan", "vspan", "merge"], ans: 1 },
+  { q: "Which HTML tag is used to create a form for user input?", options: ["<input>", "<form>", "<fieldset>", "<label>"], ans: 1 },
+  { q: "Which <input> type creates a password field where characters are masked?", options: ["type='text'", "type='hidden'", "type='password'", "type='secret'"], ans: 2 },
+  { q: "Which <input> type allows selecting only one option from a group?", options: ["checkbox", "radio", "select", "button"], ans: 1 },
+  { q: "Which HTML tag is used to write Internal CSS inside the <head> section?", options: ["<css>", "<script>", "<style>", "<link>"], ans: 2 },
+  { q: "Which HTML attribute is used to apply Inline CSS directly to an element?", options: ["class", "id", "style", "css"], ans: 2 },
+  { q: "Which HTML tag is used to connect an External CSS file to an HTML page?", options: ["<style>", "<link>", "<script>", "<import>"], ans: 1 },
+  { q: "What is the correct file extension for an external CSS file?", options: [".html", ".style", ".css", ".cs"], ans: 2 },
+  { q: "Which CSS property is used to change the text color of an element?", options: ["text-color", "fgcolor", "color", "font-color"], ans: 2 },
+  { q: "Which CSS property is used to change the background color of an element?", options: ["bgcolor", "background-color", "color-bg", "bg-style"], ans: 1 },
+  { q: "Which CSS property controls the text size?", options: ["text-size", "font-style", "font-size", "text-style"], ans: 2 },
+  { q: "Which CSS property is used to change the font of an element?", options: ["font-family", "font-type", "text-font", "font-style"], ans: 0 },
+  { q: "How do you make text bold using CSS?", options: ["font-style: bold;", "font-weight: bold;", "text-decoration: bold;", "font-size: bold;"], ans: 1 },
+  { q: "How do you make text italic using CSS?", options: ["font-weight: italic;", "font-style: italic;", "text-style: italic;", "text-align: italic;"], ans: 1 },
+  { q: "Which CSS property is used to remove the default underline from hyperlinks?", options: ["text-style: none;", "text-decoration: none;", "underline: none;", "border: none;"], ans: 1 },
+  { q: "Which CSS property is used to align text horizontally (left, right, center, justify)?", options: ["align", "text-align", "horizontal-align", "position"], ans: 1 },
+  { q: "Which symbol is used to select an element by its 'id' in CSS?", options: [". (dot)", "# (hash)", "* (asterisk)", "@ (at)"], ans: 1 },
+  { q: "Which symbol is used to select elements by their 'class' in CSS?", options: ["# (hash)", ". (dot)", "$ (dollar)", "& (ampersand)"], ans: 1 },
+  { q: "Which selector in CSS selects ALL HTML elements on a page?", options: ["#", ".", "*", "all"], ans: 2 },
+  { q: "How do you insert a comment in a CSS file?", options: ["<!-- comment -->", "// comment", "/* comment */", "# comment"], ans: 2 },
+  { q: "Which CSS property creates space INSIDE an element, between its content and border?", options: ["margin", "padding", "spacing", "border"], ans: 1 },
+  { q: "Which CSS property creates space OUTSIDE an element's border?", options: ["padding", "margin", "outline", "gap"], ans: 1 },
+  { q: "Which CSS property is used to set the rounded corners of an element's border?", options: ["border-curve", "border-round", "border-radius", "corner-radius"], ans: 2 },
+  { q: "Which CSS property sets the width, style, and color of an element's border in one line?", options: ["border-all", "border", "outline", "box-border"], ans: 1 },
+  { q: "Which CSS property is used to set a background image for an element?", options: ["bg-image", "background-src", "background-image", "image-url"], ans: 2 },
+  { q: "Which CSS property controls whether a background image repeats or not?", options: ["background-tile", "background-repeat", "background-loop", "repeat-image"], ans: 1 },
+  { q: "Which CSS property is used to change the bullet style of a list?", options: ["bullet-type", "list-style-type", "list-type", "ul-style"], ans: 1 },
+  { q: "Which CSS pseudo-class applies styles when a user moves the mouse pointer over a link or button?", options: [":active", ":focus", ":hover", ":visited"], ans: 2 },
+  { q: "In the CSS Box Model, what is the correct order from inside to outside?", options: ["Content -> Margin -> Border -> Padding", "Content -> Padding -> Border -> Margin", "Padding -> Content -> Margin -> Border", "Border -> Padding -> Content -> Margin"], ans: 1 },
+  { q: "Which type of CSS has the highest priority when multiple styles are applied to the same element?", options: ["External CSS", "Internal CSS", "Inline CSS", "Browser Default Style"], ans: 2 },
+  { q: "Which CSS property is used to collapse double borders of an HTML table into a single border?", options: ["border-merge", "border-collapse", "table-border", "border-single"], ans: 1 }
+];
+
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timerInterval = null;
+let totalSeconds = 300; // 5 minutes
+let secondsRemaining = 300;
+let studentName = "";
+const STORAGE_KEY = "cbse_class9_html_css_mock_records";
+
+function formatTime(sec) {
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function startTest() {
+  const nameInput = document.getElementById("studentNameInput").value.trim();
+  if (!nameInput) {
+    alert("Please enter the student name before starting the test.");
+    return;
+  }
+  studentName = nameInput;
+  currentIdx = 0;
+  userAnswers = new Array(questions.length).fill(null);
+  secondsRemaining = totalSeconds;
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("studentLabel").textContent = "Student: " + studentName;
+
+  buildPalette();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  document.getElementById("timerDisplay").textContent = formatTime(secondsRemaining);
+  timerInterval = setInterval(() => {
+    secondsRemaining--;
+    document.getElementById("timerDisplay").textContent = formatTime(secondsRemaining);
+    if (secondsRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Your test is being submitted automatically.");
+      submitTest();
+    }
+  }, 1000);
+}
+
+function buildPalette() {
+  const palette = document.getElementById("questionPalette");
+  palette.innerHTML = "";
+  questions.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "palette-btn";
+    btn.textContent = idx + 1;
+    btn.onclick = () => {
+      currentIdx = idx;
+      renderQuestion();
+    };
+    palette.appendChild(btn);
+  });
+}
+
+function updatePalette() {
+  const buttons = document.querySelectorAll(".palette-btn");
+  buttons.forEach((btn, idx) => {
+    btn.classList.remove("answered", "current");
+    if (userAnswers[idx] !== null) btn.classList.add("answered");
+    if (idx === currentIdx) btn.classList.add("current");
+  });
+}
+
+function renderQuestion() {
+  const qObj = questions[currentIdx];
+  document.getElementById("qNumberBadge").textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+  document.getElementById("questionText").textContent = `${currentIdx + 1}. ${qObj.q}`;
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+  qObj.options.forEach((opt, i) => {
+    const label = document.createElement("label");
+    label.className = "option-item" + (userAnswers[currentIdx] === i ? " selected" : "");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "option";
+    radio.checked = userAnswers[currentIdx] === i;
+    radio.onchange = () => {
+      userAnswers[currentIdx] = i;
+      renderQuestion();
+    };
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(opt));
+    container.appendChild(label);
+  });
+
+  document.getElementById("prevBtn").disabled = currentIdx === 0;
+  document.getElementById("nextBtn").textContent = currentIdx === questions.length - 1 ? "Save" : "Save & Next";
+  updatePalette();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function saveAndNext() {
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    updatePalette();
+  }
+}
+
+function confirmSubmit() {
+  const unanswered = userAnswers.filter(a => a === null).length;
+  const msg = unanswered > 0
+    ? `You still have ${unanswered} unanswered question(s). Are you sure you want to submit?`
+    : "Are you sure you want to submit the test?";
+  if (confirm(msg)) {
+    submitTest();
+  }
+}
+
+function submitTest() {
+  clearInterval(timerInterval);
+  const timeTakenSec = totalSeconds - secondsRemaining;
+  const timeTakenStr = formatTime(timeTakenSec);
+
+  let score = 0;
+  questions.forEach((q, idx) => {
+    if (userAnswers[idx] === q.ans) score++;
+  });
+
+  const record = {
+    id: Date.now(),
+    name: studentName,
+    score: score,
+    total: questions.length,
+    timeSec: timeTakenSec,
+    timeStr: timeTakenStr,
+    date: new Date().toLocaleString()
+  };
+
+  const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  records.push(record);
+  records.sort((a, b) => b.score - a.score || a.timeSec - b.timeSec);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("reportName").textContent = studentName;
+  document.getElementById("reportScore").textContent = `${score} / ${questions.length}`;
+  document.getElementById("reportTime").textContent = timeTakenStr;
+
+  renderTables();
+  renderReview();
+}
+
+function renderTables() {
+  const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  const lbBody = document.getElementById("leaderboardBody");
+  lbBody.innerHTML = "";
+  records.slice(0, 6).forEach((r, idx) => {
+    lbBody.innerHTML += `<tr><td>#${idx + 1}</td><td>${r.name}</td><td>${r.score} / ${r.total}</td></tr>`;
+  });
+
+  const allBody = document.getElementById("allRecordsBody");
+  allBody.innerHTML = "";
+  records.forEach((r, idx) => {
+    allBody.innerHTML += `<tr>
+      <td>#${idx + 1}</td>
+      <td>${r.name}</td>
+      <td>${r.score} / ${r.total}</td>
+      <td>${r.timeStr}</td>
+      <td>${r.date} <button class="btn-danger" style="padding:3px 8px; font-size:0.75rem; margin-left:6px;" onclick="deleteRecord(${r.id})">Delete</button></td>
+    </tr>`;
+  });
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderReview() {
+  const container = document.getElementById("reviewContainer");
+  container.innerHTML = "";
+  questions.forEach((q, idx) => {
+    const userAns = userAnswers[idx];
+    const isCorrect = userAns === q.ans;
+    const div = document.createElement("div");
+    div.className = "review-item " + (isCorrect ? "review-correct" : "review-wrong");
+    div.innerHTML = `
+      <strong>Q${idx + 1}. ${escapeHtml(q.q)}</strong><br>
+      Your Answer: ${userAns !== null ? escapeHtml(q.options[userAns]) : "<em>Not Answered</em>"}<br>
+      Correct Answer: <strong>${escapeHtml(q.options[q.ans])}</strong>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleReview() {
+  document.getElementById("answerReviewSection").classList.toggle("hidden");
+}
+
+function toggleAdminPanel() {
+  const adminSec = document.getElementById("adminSection");
+  if (adminSec.classList.contains("hidden")) {
+    const pwd = prompt("Enter Admin Password (Default: admin123):");
+    if (pwd === "admin123") {
+      adminSec.classList.remove("hidden");
+    } else if (pwd !== null) {
+      alert("Incorrect password!");
+    }
+  } else {
+    adminSec.classList.add("hidden");
+  }
+}
+
+function deleteRecord(id) {
+  let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  records = records.filter(r => r.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  renderTables();
+}
+
+function clearAllRecords() {
+  if (confirm("Are you sure you want to delete all student records?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderTables();
+  }
+}
+
+function retakeTest() {
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("answerReviewSection").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+  document.getElementById("timerDisplay").textContent = "00:05:00";
+}
+</script>
+</body>
+</html>
